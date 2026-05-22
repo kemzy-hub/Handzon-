@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Verify Your Practitioner Account</title>
+    <style>
+        /* Exact same styles as verify_email.html for consistency */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+            padding: 20px;
+        }
+
+        .email-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .email-header {
+            background: linear-gradient(135deg, #28a745, #218838);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header-icon {
+            width: 80px;
+            height: 80px;
+            background-color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            color: #28a745;
+            font-size: 36px;
+        }
+
+        .email-header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+        }
+
+        .email-header p {
+            font-size: 16px;
+            opacity: 0.95;
+        }
+
+        .email-content {
+            padding: 40px 30px;
+        }
+
+        .greeting {
+            font-size: 18px;
+            margin-bottom: 30px;
+            color: #333;
+            text-align: center;
+        }
+
+        .code-box {
+            background-color: #f8f9fa;
+            border: 2px dashed #28a745;
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .verification-code {
+            font-size: 42px;
+            font-weight: 800;
+            color: #28a745;
+            letter-spacing: 5px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .code-label {
+            font-size: 14px;
+            text-transform: uppercase;
+            color: #666;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .email-footer {
+            background-color: #f8f9fa;
+            padding: 30px;
+            text-align: center;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .footer-logo {
+            color: #28a745;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .footer-text {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="email-container">
+        <div class="email-header">
+            <div class="header-icon">👨‍⚕️</div>
+            <h1>Practitioner Verification</h1>
+            <p>Welcome to Handzon Healthcare Portal</p>
+        </div>
+        <div class="email-content">
+            <div class="greeting">
+                Hello <strong>{{ name }}</strong>,<br>
+                To complete your practitioner registration, please verify your email address.
+            </div>
+            <div class="code-box">
+                <div class="code-label">Your Verification Code</div>
+                <div class="verification-code">{{ verification_code }}</div>
+            </div>
+            <p style="text-align: center; color: #666;">
+                Unverified accounts are removed after 24 hours for security.
+            </p>
+        </div>
+        <div class="email-footer">
+            <div class="footer-logo">Handzon Healthcare</div>
+            <div class="footer-text">
+                © {% now "Y" %} Handzon Healthcare. All rights reserved.
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

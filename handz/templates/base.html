@@ -1,0 +1,252 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Handzon Diet Therapy Consult{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'bootstrap-5.3.3-dist/bootstrap-5.3.3-dist/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'fontawesome-free-7.1.0-web/css/all.min.css' %}">
+
+    <link rel="icon" href="{% static 'images/favicon.ico' %}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --brand-color: rgba(39, 161, 41, 0.943);
+            --light-color: #fff;
+            --dark-color: #212529;
+            --text-muted: rgba(255, 255, 255, 0.7);
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Nunito', sans-serif;
+            {% block body_style %}
+            background-image: linear-gradient(to right, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+            url("{% static 'images/dietitian-consultationroom1.jpg' %}");
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            color: var(--light-color);
+            background-attachment: fixed;
+            {% endblock %}
+        }
+
+        .navbar-custom {
+            background-color: var(--brand-color) !important;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .navbar-custom .navbar-brand,
+        .navbar-custom .nav-link {
+            color: var(--light-color) !important;
+            font-weight: 600;
+        }
+
+        .navbar-custom .nav-link:hover,
+        .navbar-custom .nav-link.active {
+            color: var(--brand-color) !important;
+            background-color: var(--light-color) !important;
+            border-radius: 5px;
+        }
+
+        .navbar-custom .btn {
+            font-weight: 600;
+        }
+
+        .btn-brand-outline {
+            color: var(--light-color);
+            border-color: var(--light-color);
+        }
+
+        .btn-brand-outline:hover {
+            background-color: var(--light-color);
+            color: var(--brand-color);
+        }
+
+        .btn-brand {
+            background-color: var(--brand-color);
+            border-color: var(--brand-color);
+            color: var(--light-color);
+            transition: all 0.3s ease;
+        }
+
+        .btn-brand:hover {
+            background-color: #218838;
+            border-color: #1e7e34;
+        }
+
+        .footer {
+            background-color: var(--dark-color);
+            padding: 50px 0 20px;
+            color: var(--text-muted);
+        }
+
+        .footer a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer a:hover {
+            color: var(--brand-color);
+        }
+
+        {% block extra_css %}{% endblock %}
+    </style>
+</head>
+
+<body>
+    {% block loader %}
+    {% include 'loader.html' %}
+    {% endblock %}
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="/index">Handzon</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"
+                aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNavDropdown">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link {% block nav_home %}{% endblock %}" href="/index">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% block nav_about %}{% endblock %}" href="/about">About Us</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="servicesDropdown" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            Services
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="servicesDropdown">
+                            <li><a class="dropdown-item" href="/service1">Adults Section</a></li>
+                            <li><a class="dropdown-item" href="/service2">Children Section</a></li>
+                            <li><a class="dropdown-item" href="/bmi">BMI Calculator</a></li>
+                            {% if user.is_authenticated %}
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item" href="/consultation">Book a Consultation</a></li>
+                            {% endif %}
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% block nav_contact %}{% endblock %}" href="{% url 'contact' %}">Contact</a>
+                    </li>
+                    {% if user.is_authenticated %}
+                    <li class="nav-item me-2">
+                        <a href="/dashboard" class="btn btn-brand-outline btn-custom">My Account</a>
+                    </li>
+                    {% endif %}
+                </ul>
+                {% if not user.is_authenticated %}
+                <ul class="navbar-nav mb-2 mb-lg-0">
+                    <li class="nav-item me-2">
+                        <a href="/login" class="btn btn-brand-outline btn-custom">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/sign_up_page" class="btn btn-brand btn-custom">Create Account</a>
+                    </li>
+                </ul>
+                {% else %}
+                <ul class="navbar-nav mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <button type="button" class="btn btn-brand btn-custom" data-bs-toggle="modal"
+                            data-bs-target="#patientLogoutModal">Logout</button>
+                    </li>
+                </ul>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        {% block content %}
+        <!-- Page-specific content goes here -->
+        {% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer mt-5" id="contact">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h5>Handzon Diet Therapy Consult</h5>
+                    <p>Providing personalized and compassionate dietary guidance to help you achieve your health goals.
+                    </p>
+                    <div class="social-icons">
+                        <a href="#" class="me-3"><i class="fab fa-facebook-f fa-lg"></i></a>
+                        <a href="#" class="me-3"><i class="fab fa-twitter fa-lg"></i></a>
+                        <a href="#" class="me-3"><i class="fab fa-instagram fa-lg"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="/index">Home</a></li>
+                        <li><a href="/about">About Us</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="/consultation">Book Consultation</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Contact Us</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-phone me-2"></i>+2349076784299 </li>
+                        <li><i class="fas fa-envelope me-2"></i> info@handzondiet.com</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="text-center">
+                <p class="mb-0">&copy; <span id="year">2025</span> Handzon Diet Therapy Consult. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Logout Confirmation Modal -->
+    {% if user.is_authenticated %}
+    <div class="modal fade" id="patientLogoutModal" tabindex="-1" aria-labelledby="patientLogoutModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title" id="patientLogoutModalLabel">Confirm Logout</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-dark">
+                    Are you sure you want to logout?
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <form method="post" action="{% url 'logout' %}" style="display:inline;">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-danger">Yes, Logout</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Scripts -->
+    <script src="{% static 'bootstrap-5.3.3-dist/bootstrap-5.3.3-dist/js/bootstrap.bundle.js' %}"></script>
+    <script src="{% static 'fontawesome-free-7.1.0-web/js/all.min.js' %}"></script>
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+    {% block extra_js %}{% endblock %}
+</body>
+
+</html>

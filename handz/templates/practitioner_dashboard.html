@@ -1,0 +1,1415 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practitioner Dashboard</title>
+    <link rel="stylesheet" href="{% static 'bootstrap-5.3.3-dist/bootstrap-5.3.3-dist/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'fontawesome-free-7.1.0-web/css/all.min.css' %}">
+
+    <style>
+        /* Custom Colors & Themes */
+        :root {
+            --handzon-green: #28a745;
+            --handzon-green-dark: #218838;
+            --handzon-green-light: #d4edda;
+            --bs-body-bg: #f0f2f5;
+            --bs-body-color: #333;
+            --sidebar-width: 250px;
+            --sidebar-collapsed-width: 70px;
+        }
+
+        body {
+            background-color: var(--bs-body-bg);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            color: var(--bs-body-color);
+            overflow-x: hidden;
+        }
+
+        /* Navbar & Header */
+        .bg-handzon-green {
+            background-color: var(--handzon-green) !important;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: white;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            height: calc(100vh - 56px);
+            position: fixed;
+            z-index: 100;
+        }
+
+        .sidebar.collapsed {
+            width: var(--sidebar-collapsed-width);
+        }
+
+        .sidebar .nav-link {
+            color: #555;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            margin: 0.25rem 0.75rem;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .sidebar .nav-link:hover {
+            background-color: var(--handzon-green-light);
+            color: var(--handzon-green-dark);
+        }
+
+        .sidebar .nav-link.active {
+            background-color: var(--handzon-green);
+            color: white;
+        }
+
+        .sidebar .nav-link i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .sidebar.collapsed .nav-link span {
+            display: none;
+        }
+
+        .sidebar.collapsed .nav-link i {
+            margin-right: 0;
+        }
+
+        .main-content {
+            margin-left: var(--sidebar-width);
+            transition: all 0.3s ease;
+            padding: 20px;
+        }
+
+        .main-content.expanded {
+            margin-left: var(--sidebar-collapsed-width);
+        }
+
+        /* Summary Cards */
+        .card-summary {
+            border: none;
+            border-radius: 1rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-summary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        .card-header-icon {
+            font-size: 2.5rem;
+            opacity: 0.2;
+            position: absolute;
+            right: 1.5rem;
+            top: 1.5rem;
+        }
+
+        /* Navtabs Styling */
+        .nav-tabs .nav-link {
+            color: #555;
+            font-weight: 500;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav-tabs .nav-link:hover {
+            border: none;
+            background-color: rgba(40, 167, 69, 0.1);
+        }
+
+        .nav-tabs .nav-link.active {
+            background-color: white;
+            border-bottom: 3px solid var(--handzon-green);
+            color: var(--handzon-green);
+        }
+
+        /* Table Actions */
+        .table-actions .btn {
+            padding: 0.25rem 0.75rem;
+            font-size: 0.8rem;
+            transition: all 0.2s ease;
+        }
+
+        .table-actions .btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.02);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .animate-pulse {
+            animation: pulse 2s infinite ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(-20px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .slide-in {
+            animation: slideIn 0.4s ease forwards;
+        }
+
+        /* Status badges */
+        .badge-status {
+            padding: 0.5em 0.75em;
+            border-radius: 0.5rem;
+        }
+
+        /* Notification Badge */
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            padding: 0.25em 0.5em;
+            font-size: 0.7rem;
+        }
+
+        /* Custom scrollbar */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 10px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #a8a8a8;
+        }
+
+        /* Message Thread */
+        .message-thread {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .message-bubble {
+            padding: 12px 16px;
+            border-radius: 18px;
+            margin-bottom: 10px;
+            max-width: 80%;
+            position: relative;
+        }
+
+        .message-sent {
+            background-color: var(--handzon-green-light);
+            margin-left: auto;
+            border-bottom-right-radius: 4px;
+        }
+
+        .message-received {
+            background-color: #f1f1f1;
+            margin-right: auto;
+            border-bottom-left-radius: 4px;
+        }
+
+        .message-time {
+            font-size: 0.75rem;
+            color: #6c757d;
+            margin-top: 5px;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: var(--sidebar-collapsed-width);
+            }
+
+            .sidebar .nav-link span {
+                display: none;
+            }
+
+            .sidebar .nav-link i {
+                margin-right: 0;
+            }
+
+            .main-content {
+                margin-left: var(--sidebar-collapsed-width);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    {% include 'loader.html' %}
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-handzon-green">
+        <div class="container-fluid">
+            <button class="btn btn-sm btn-light me-2" id="sidebarToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-user-md me-2"></i>Practitioner Dashboard
+            </a>
+            <div class="navbar-nav ms-auto">
+                <button class="nav-link position-relative btn btn-link" type="button" data-bs-toggle="modal"
+                    data-bs-target="#notificationsModal">
+                    <i class="fas fa-bell"></i>
+                    <span class="position-absolute  translate-middle badge rounded-pill bg-danger notification-badge"
+                        style="top: 10px;">
+                        {{ notifications.count }}
+                    </span>
+                </button>
+                <div class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
+                        data-bs-toggle="dropdown" aria-expanded="false">
+                        {% if request.user.userinfo.profile_pic %}
+                        <img src="{{ request.user.userinfo.profile_pic.url }}" alt="Practitioner" class="rounded-circle"
+                            style="width:32px; height:32px; margin-right:8px;">
+                        {% else %}
+                        <i class="fas fa-user-circle me-1"></i>
+                        {% endif %}
+                        Dr. {{ request.user.first_name }}
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                        <li>
+                            <button class="dropdown-item" id="profileBtn" type="button" data-bs-toggle="modal"
+                                data-bs-target="#profileModal">
+                                <i class="fas fa-user me-2"></i>Profile
+                            </button>
+                        </li>
+                        <li>
+                            <button class="dropdown-item" id="settingsBtn" type="button" data-bs-toggle="modal"
+                                data-bs-target="#settingsModal">
+                                <i class="fas fa-cog me-2"></i>Settings
+                            </button>
+                        </li>
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                        <li>
+                            <button class="dropdown-item" id="logout-btn" type="button" data-bs-toggle="modal"
+                                data-bs-target="#adminLogoutModal">
+                                <i class="fas fa-sign-out-alt me-2"></i>Logout
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="d-flex">
+        <!-- Sidebar -->
+        <div class="sidebar" id="sidebar">
+            <div class="p-3">
+                <ul class="nav flex-column">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#appointments">
+                            <i class="fas fa-calendar-check"></i>
+                            <span>Appointments</span>
+                            <span class="badge bg-primary rounded-pill ms-2">{{ appointments.count }}</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#patients">
+                            <i class="fas fa-user-injured"></i>
+                            <span>My Patients</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#messages">
+                            <i class="fas fa-comments"></i>
+                            <span>Messages</span>
+                            <span class="badge bg-success rounded-pill ms-2" id="sidebar-unread-badge">{{ unread_messages.count }}</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content w-100" id="mainContent">
+            <div class="fade-in">
+                <h1 class="mb-4">Welcome, {{ request.user.first_name }}</h1>
+
+                <!-- Summary Cards -->
+                <div class="row g-4 mb-5">
+                    <div class="col-md-3">
+                        <div class="card card-summary bg-white animate-pulse">
+                            <div class="card-body">
+                                <h5 class="card-title text-muted">Today's Appointments</h5>
+                                <h1 class="card-text text-handzon-green">{{ today_appointments.count }}</h1>
+                                <i class="fas fa-calendar-day card-header-icon"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card card-summary bg-white animate-pulse">
+                            <div class="card-body">
+                                <h5 class="card-title text-muted">Pending Approvals</h5>
+                                <h1 class="card-text text-handzon-green">{{ pending_appointments.count }}</h1>
+                                <i class="fas fa-clock card-header-icon"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card card-summary bg-white animate-pulse">
+                            <div class="card-body">
+                                <h5 class="card-title text-muted">Total Patients</h5>
+                                <h1 class="card-text text-handzon-green">{{ total_patients }}</h1>
+                                <i class="fas fa-user-injured card-header-icon"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card card-summary bg-white animate-pulse">
+                            <div class="card-body">
+                                <h5 class="card-title text-muted">Unread Messages</h5>
+                                <h1 class="card-text text-handzon-green">{{ unread_messages.count }}</h1>
+                                <i class="fas fa-envelope card-header-icon"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Appointments Section -->
+                <div class="card shadow-sm slide-in mb-4" id="appointments">
+                    <div class="card-header bg-white p-0">
+                        <ul class="nav nav-tabs card-header-tabs" id="appointmentsTab" role="tablist">
+                            <li class="nav-item">
+                                <a class="nav-link active" id="pending-tab" data-bs-toggle="tab" href="#pending"
+                                    role="tab">
+                                    <i class="fas fa-clock me-1"></i>Pending Approval
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" id="upcoming-tab" data-bs-toggle="tab" href="#upcoming" role="tab">
+                                    <i class="fas fa-calendar-alt me-1"></i>Upcoming
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" id="completed-tab" data-bs-toggle="tab" href="#completed"
+                                    role="tab">
+                                    <i class="fas fa-check-circle me-1"></i>Completed
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="card-body">
+                        <div class="tab-content">
+                            <!-- Pending Appointments Tab -->
+                            <div class="tab-pane fade show active" id="pending" role="tabpanel">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h4 class="mb-0">Appointments Pending Approval</h4>
+                                </div>
+                                <div class="table-responsive custom-scrollbar">
+                                    <table class="table table-hover align-middle">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th>Patient</th>
+                                                <th>Requested Date</th>
+                                                <th>Reason</th>
+
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for appointment in pending_appointments %}
+                                            <tr class="fade-in">
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <img src="{% if appointment.patient.userinfo.profile_pic %}{{ appointment.patient.userinfo.profile_pic.url }}{% else %}https://via.placeholder.com/40{% endif %}"
+                                                            class="rounded-circle me-2" alt="Patient" width="40"
+                                                            height="40">
+                                                        <div>
+                                                            <div class="fw-bold">{{ appointment.patient.get_full_name }}
+                                                            </div>
+                                                            <small class="text-muted">{{ appointment.patient.email }}</small>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>{{ appointment.requested_date|date:"M d, Y" }}</td>
+                                                <td>{{ appointment.reason }}</td>
+
+                                                <td class="table-actions">
+                                                    <button class="btn btn-sm btn-outline-success approve-btn"
+                                                        type="button" data-bs-toggle="modal"
+                                                        data-bs-target="#approveModal"
+                                                        data-appointment-id="{{ appointment.id }}" {% if not appointment.admin_approved %}disabled title="Awaiting admin approval"{% endif %}>
+                                                        <i class="fas fa-check"></i> Approve
+                                                    </button>
+                                                    {% comment %} <button class="btn btn-sm btn-outline-primary schedule-btn" data-appointment-id="{{ appointment.id }}" {% if not appointment.admin_approved %}disabled title="Awaiting admin approval"{% endif %}><i class="fas fa-calendar-plus"></i> Schedule</button> {% endcomment %}
+                                                    <button class="btn btn-sm btn-outline-danger reject-btn"
+                                                        data-appointment-id="{{ appointment.id }}">
+                                                        <i class="fas fa-times"></i> Reject
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                            {% empty %}
+                                            <tr>
+                                                <td colspan="5" class="text-center py-4">No pending appointments</td>
+                                            </tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- Upcoming Appointments Tab -->
+                            <div class="tab-pane fade" id="upcoming" role="tabpanel">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h4 class="mb-0">Upcoming Appointments</h4>
+                                </div>
+                                <div class="table-responsive custom-scrollbar">
+                                    <table class="table table-hover align-middle">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th>Patient</th>
+                                                <th>Scheduled Date & Time</th>
+                                                <th>Reason</th>
+                                                <th>Status</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for appointment in upcoming_appointments %}
+                                            <tr class="fade-in">
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <img src="{% if appointment.patient.profile_picture %}{{ appointment.patient.profile_picture.url }}{% else %}https://via.placeholder.com/40{% endif %}"
+                                                            class="rounded-circle me-2" alt="Patient" width="40"
+                                                            height="40">
+                                                        <div>
+                                                            <div class="fw-bold">{{ appointment.patient.get_full_name }}
+                                                            </div>
+                                                            <small class="text-muted">{{ appointment.patient.email }}</small>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>{{ appointment.scheduled_date|date:"M d, Y" }} at {{
+                                                    appointment.scheduled_time|time:"g:i A" }}</td>
+                                                <td>{{ appointment.reason }}</td>
+                                                <td>
+                                                    <span class="badge bg-info badge-status">Scheduled</span>
+                                                </td>
+                                                <td class="table-actions">
+                                                    <button class="btn btn-sm btn-outline-primary reschedule-btn"
+                                                        data-appointment-id="{{ appointment.id }}">
+                                                        <i class="fas fa-calendar-alt"></i> Reschedule
+                                                    </button>
+                                                    <button class="btn btn-sm btn-outline-success complete-btn"
+                                                        data-appointment-id="{{ appointment.id }}">
+                                                        <i class="fas fa-check-double"></i> Complete
+                                                    </button>
+                                                    <button class="btn btn-sm btn-outline-danger cancel-btn"
+                                                        data-appointment-id="{{ appointment.id }}">
+                                                        <i class="fas fa-times"></i> Cancel
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                            {% empty %}
+                                            <tr>
+                                                <td colspan="5" class="text-center py-4">No upcoming appointments</td>
+                                            </tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- Completed Appointments Tab -->
+                            <div class="tab-pane fade" id="completed" role="tabpanel">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h4 class="mb-0">Completed Appointments</h4>
+                                </div>
+                                <div class="table-responsive custom-scrollbar">
+                                    <table class="table table-hover align-middle">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th>Patient</th>
+                                                <th>Date</th>
+                                                <th>Reason</th>
+                                                <th>Notes</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for appointment in completed_appointments %}
+                                            <tr class="fade-in">
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <img src="{% if appointment.patient.profile_picture %}{{ appointment.patient.profile_picture.url }}{% else %}https://via.placeholder.com/40{% endif %}"
+                                                            class="rounded-circle me-2" alt="Patient" width="40"
+                                                            height="40">
+                                                        <div>
+                                                            <div class="fw-bold">{{ appointment.patient.get_full_name }}
+                                                            </div>
+                                                            <small class="text-muted">{{ appointment.patient.email }}</small>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>{{ appointment.scheduled_date|date:"M d, Y" }}</td>
+                                                <td>{{ appointment.reason }}</td>
+                                                <td>
+                                                    {% if appointment.notes %}
+                                                    <button class="btn btn-sm btn-outline-info view-notes"
+                                                        data-notes="{{ appointment.notes }}">
+                                                        <i class="fas fa-eye"></i> View Notes
+                                                    </button>
+                                                    {% else %}
+                                                    <span class="text-muted">No notes</span>
+                                                    {% endif %}
+                                                </td>
+                                                <td class="table-actions">
+                                                    <button class="btn btn-sm btn-outline-primary add-notes"
+                                                        data-appointment-id="{{ appointment.id }}">
+                                                        <i class="fas fa-notes-medical"></i> Add Notes
+                                                    </button>
+                                                    <button class="btn btn-sm btn-outline-danger delete-appointment-btn"
+                                                        data-appointment-id="{{ appointment.id }}">
+                                                        <i class="fas fa-trash"></i> Delete
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                            {% empty %}
+                                            <tr>
+                                                <td colspan="5" class="text-center py-4">No completed appointments</td>
+                                            </tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- My Patients Section -->
+                <div class="card shadow-sm slide-in mb-4" id="patients">
+                    <div class="card-header bg-white">
+                        <h4 class="mb-0"><i class="fas fa-user-injured me-2"></i>My Patients</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="card card-summary bg-light">
+                                    <div class="card-body text-center">
+                                        <h1 class="card-text text-handzon-green">{{ total_patients }}</h1>
+                                        <h5 class="card-title text-muted">Total Patients</h5>
+                                        <i class="fas fa-users fa-2x text-handzon-green mt-2"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <p class="text-muted">You have {{ total_patients }} unique patient{{ total_patients|pluralize }} who have booked appointments with you.</p>
+                                <div class="mt-3">
+                                    <a href="#appointments" class="btn btn-handzon-green">
+                                        <i class="fas fa-calendar-check me-2"></i>View Appointments
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Messages Section -->
+                <div class="card shadow-sm slide-in" id="messages">
+                    <div class="card-header bg-white">
+                        <h4 class="mb-0"><i class="fas fa-comments me-2"></i>Appointment Messages</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="message-thread custom-scrollbar" style="max-height: 500px; overflow-y: auto;">
+                            {% for notification in appointment_notifications %}
+                            <div class="message-bubble {% if notification.sender.userinfo.role == 'super_admin' %}message-received{% else %}message-sent{% endif %}"
+                                data-notif-id="{{ notification.id }}">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <strong>
+                                        {% if notification.sender.userinfo.role == 'super_admin' %}
+                                        Admin
+                                        {% else %}
+                                        {{ notification.sender.get_full_name|default:notification.sender.username }}
+                                        {% endif %}
+                                    </strong>
+                                    <small class="text-muted">{{ notification.created_at|timesince }} ago</small>
+                                </div>
+                                <div class="mb-2">
+                                    <strong>{{ notification.subject }}</strong>
+                                </div>
+                                <div>{{ notification.message|linebreaks }}</div>
+                                {% if notification.appointment %}
+                                <div class="mt-2">
+                                    <small class="text-muted">
+                                        Related to appointment #{{ notification.appointment.id }}
+                                        ({{ notification.appointment.requested_date }})
+                                    </small>
+                                </div>
+                                {% endif %}
+                                {% if not notification.is_read %}
+                                <div class="mt-2 text-end">
+                                    <button class="btn btn-sm btn-outline-secondary mark-read-btn"
+                                        data-notif-id="{{ notification.id }}">Mark as Read</button>
+                                </div>
+                                {% endif %}
+                            </div>
+                            {% empty %}
+                            <div class="text-center text-muted py-5">
+                                <i class="fas fa-envelope fa-2x mb-2"></i>
+                                <p>No appointment messages yet</p>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Logout Confirmation Modal -->
+    <div class="modal fade" id="adminLogoutModal" tabindex="-1" aria-labelledby="adminLogoutModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="adminLogoutModalLabel">Confirm Logout</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    Are you sure you want to log out?
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <form method="post" action="{% url 'logout' %}" style="display:inline;">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-danger">Yes, Logout</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Profile Edit Modal - Two Column Layout -->
+    <div class="modal fade" id="profileModal" tabindex="-1" aria-labelledby="profileModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="profileModalLabel">Practitioner Profile</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-4">
+                        <!-- LEFT SIDE: Registered Info -->
+                        <div class="col-md-6">
+                            <div class="card border-0 bg-light">
+                                <div class="card-body">
+                                    <h6 class="card-title fw-bold text-handzon-green mb-4"><i
+                                            class="fas fa-info-circle me-2"></i>Registered Information</h6>
+                                    <div class="mb-3">
+                                        <label class="form-label text-muted">Profile Picture</label>
+                                        <div>
+                                            {% if request.user.userinfo.profile_pic %}
+                                            <img src="{{ request.user.userinfo.profile_pic.url }}" alt="Profile"
+                                                class="img-fluid rounded" style="max-width:200px; max-height:200px;">
+                                            {% else %}
+                                            <img src="https://via.placeholder.com/200" alt="Profile"
+                                                class="img-fluid rounded" style="max-width:200px;">
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label text-muted">Full Name</label>
+                                        <p class="fw-semibold">{{ request.user.get_full_name|default:'N/A' }}</p>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label text-muted">Email</label>
+                                        <p class="fw-semibold">{{ request.user.email|default:'N/A' }}</p>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label text-muted">Phone</label>
+                                        <p class="fw-semibold">{{ request.user.userinfo.phone|default:'N/A' }}</p>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label text-muted">Address</label>
+                                        <p class="fw-semibold">{{ request.user.userinfo.address|default:'N/A' }}</p>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label text-muted">Specialty</label>
+                                        <p class="fw-semibold badge bg-info">{{
+                                            request.user.userinfo.get_specialty_display|default:'N/A' }}</p>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label text-muted">Verification Status</label>
+                                        <p class="fw-semibold">
+                                            {% if request.user.userinfo.is_verified %}
+                                            <span class="badge bg-success">Verified</span>
+                                            {% else %}
+                                            <span class="badge bg-warning">Pending Verification</span>
+                                            {% endif %}
+                                        </p>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label text-muted">Approval Status</label>
+                                        <p class="fw-semibold">
+                                            {% if request.user.userinfo.is_approved %}
+                                            <span class="badge bg-success">Approved</span>
+                                            {% else %}
+                                            <span class="badge bg-warning">Pending Approval</span>
+                                            {% endif %}
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- RIGHT SIDE: Edit Form -->
+                        <div class="col-md-6">
+                            <form method="post" action="{% url 'practitioner_update_profile' %}"
+                                enctype="multipart/form-data" id="profileEditForm">
+                                {% csrf_token %}
+                                <h6 class="fw-bold text-handzon-green mb-4"><i class="fas fa-edit me-2"></i>Edit
+                                    Information</h6>
+                                <div class="mb-3">
+                                    <label class="form-label">Upload New Profile Picture</label>
+                                    <input class="form-control" type="file" name="profile_pic" accept="image/*">
+                                    <small class="text-muted">Leave blank to keep current picture</small>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label class="form-label">First Name</label>
+                                            <input type="text" name="first_name" class="form-control"
+                                                value="{{ request.user.first_name|default:'' }}"
+                                                placeholder="Enter first name">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label class="form-label">Last Name</label>
+                                            <input type="text" name="last_name" class="form-control"
+                                                value="{{ request.user.last_name|default:'' }}"
+                                                placeholder="Enter last name">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Email (Read-only)</label>
+                                    <input type="email" class="form-control" value="{{ request.user.email|default:'' }}"
+                                        readonly>
+                                    <small class="text-muted">Contact admin to change email</small>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Phone</label>
+                                    <input type="text" name="phone" class="form-control"
+                                        value="{{ request.user.userinfo.phone|default:'' }}"
+                                        placeholder="Enter phone number">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Address</label>
+                                    <textarea name="address" class="form-control" rows="4"
+                                        placeholder="Enter address">{{ request.user.userinfo.address|default:'' }}</textarea>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Specialty (Read-only)</label>
+                                    <input type="text" class="form-control"
+                                        value="{{ request.user.userinfo.get_specialty_display|default:'' }}" readonly>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" form="profileEditForm" class="btn btn-primary"><i
+                            class="fas fa-save me-2"></i>Save changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal fade" id="settingsModal" tabindex="-1" aria-labelledby="settingsModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="settingsModalLabel"><i class="fas fa-cog me-2"></i>Settings</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="settingsForm" method="post" action="{% url 'practitioner_update_settings' %}">
+                        {% csrf_token %}
+
+                        <!-- Notification Settings -->
+                        <div class="mb-4">
+                            <h6 class="fw-bold text-handzon-green mb-3"><i class="fas fa-bell me-2"></i>Notification
+                                Settings</h6>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="emailNotifications"
+                                    name="email_notifications" checked>
+                                <label class="form-check-label" for="emailNotifications">
+                                    Email Notifications for Appointments
+                                </label>
+                                <small class="d-block text-muted">Receive email alerts for new appointment
+                                    requests</small>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="smsNotifications"
+                                    name="sms_notifications">
+                                <label class="form-check-label" for="smsNotifications">
+                                    SMS Notifications
+                                </label>
+                                <small class="d-block text-muted">Receive SMS alerts for urgent appointments</small>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="appointmentReminders"
+                                    name="appointment_reminders" checked>
+                                <label class="form-check-label" for="appointmentReminders">
+                                    Appointment Reminders
+                                </label>
+                                <small class="d-block text-muted">Get reminders 24 hours before scheduled
+                                    appointments</small>
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <!-- Appointment Settings -->
+                        <div class="mb-4">
+                            <h6 class="fw-bold text-handzon-green mb-3"><i class="fas fa-calendar me-2"></i>Appointment
+                                Settings</h6>
+                            <div class="mb-3">
+                                <label for="appointmentDuration" class="form-label">Default Appointment Duration
+                                    (minutes)</label>
+                                <select class="form-select" id="appointmentDuration" name="appointment_duration">
+                                    <option value="30">30 minutes</option>
+                                    <option value="45" selected>45 minutes</option>
+                                    <option value="60">60 minutes</option>
+                                    <option value="90">90 minutes</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="workingHours" class="form-label">Working Hours</label>
+                                <div class="row g-2">
+                                    <div class="col-md-6">
+                                        <label class="form-label small">From</label>
+                                        <input type="time" class="form-control" name="working_hours_from" value="09:00">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label small">To</label>
+                                        <input type="time" class="form-control" name="working_hours_to" value="17:00">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <!-- Privacy Settings -->
+                        <div class="mb-4">
+                            <h6 class="fw-bold text-handzon-green mb-3"><i class="fas fa-lock me-2"></i>Privacy Settings
+                            </h6>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="profileVisibility"
+                                    name="profile_visibility" checked>
+                                <label class="form-check-label" for="profileVisibility">
+                                    Show Profile to Patients
+                                </label>
+                                <small class="d-block text-muted">Allow patients to see your profile and
+                                    availability</small>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="showRatings" name="show_ratings"
+                                    checked>
+                                <label class="form-check-label" for="showRatings">
+                                    Show Ratings & Reviews
+                                </label>
+                                <small class="d-block text-muted">Display patient ratings and reviews on your
+                                    profile</small>
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <!-- Account Settings -->
+                        <div class="mb-4">
+                            <h6 class="fw-bold text-handzon-green mb-3"><i class="fas fa-user-shield me-2"></i>Account
+                                Settings</h6>
+                            <div class="mb-3">
+                                <label for="currentPassword" class="form-label">Current Password</label>
+                                <input type="password" class="form-control" id="currentPassword" name="current_password"
+                                    placeholder="Enter current password">
+                            </div>
+                            <div class="mb-3">
+                                <label for="newPassword" class="form-label">New Password (Optional)</label>
+                                <input type="password" class="form-control" id="newPassword" name="new_password"
+                                    placeholder="Leave blank if you don't want to change">
+                            </div>
+                            <div class="mb-3">
+                                <label for="confirmPassword" class="form-label">Confirm Password</label>
+                                <input type="password" class="form-control" id="confirmPassword" name="confirm_password"
+                                    placeholder="Confirm new password">
+                            </div>
+                            <small class="text-muted">Password must be at least 8 characters long</small>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" form="settingsForm" class="btn btn-handzon-green"><i
+                            class="fas fa-save me-2"></i>Save Settings</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Approve Modal -->
+    <div class="modal fade" id="approveModal" tabindex="-1" aria-labelledby="approveModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <form id="approveForm">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="approveModalLabel">Approve Appointment</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <input type="hidden" id="approveAppointmentId" name="appointment_id">
+                        <div class="mb-3">
+                            <label for="approveNotes" class="form-label">Notes / Instructions</label>
+                            <textarea class="form-control" id="approveNotes" name="notes" rows="3"
+                                placeholder="Add any details for the patient"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="approveDate" class="form-label">Scheduled Date</label>
+                            <input type="date" class="form-control" id="approveDate" name="scheduled_date" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="approveTime" class="form-label">Scheduled Time</label>
+                            <input type="time" class="form-control" id="approveTime" name="scheduled_time" required>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-success">Approve</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+
+
+
+    <!-- Schedule Appointment Modal -->
+    {% comment %} <div class="modal fade" id="scheduleModal" tabindex="-1" aria-labelledby="scheduleModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="scheduleModalLabel">Schedule Appointment</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="scheduleForm" method="POST" action="{% url 'schedule_appointment' %}">
+                    {% csrf_token %}
+                    <input type="hidden" id="appointmentId" name="appointment_id">
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label for="scheduledDate" class="form-label">Date</label>
+                            <input type="date" class="form-control" id="scheduledDate" name="scheduled_date" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="scheduledTime" class="form-label">Time</label>
+                            <input type="time" class="form-control" id="scheduledTime" name="scheduled_time" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="appointmentNotes" class="form-label">Notes (Optional)</label>
+                            <textarea class="form-control" id="scheduleNotes" name="notes" rows="3"></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-handzon-green">Schedule Appointment</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div> {% endcomment %}
+
+    <!-- Notifications Modal -->
+    <div class="modal fade" id="notificationsModal" tabindex="-1" aria-labelledby="notificationsModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="notificationsModalLabel">
+                        <i class="fas fa-bell me-2"></i>Notifications
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body">
+                    {% for notification in notifications %}
+                    <div class="notification-item border-bottom pb-3 mb-3" data-notif-id="{{ notification.id }}">
+                        <div class="d-flex w-100 justify-content-between">
+                            <small class="text-muted">{{ notification.created_at|timesince }} ago</small>
+                        </div>
+
+                        <p class="mb-2">{{ notification.message }}</p>
+
+                        <!-- Dismiss Button -->
+                        <button class="btn btn-sm btn-outline-danger dismiss-notif-btn"
+                            data-notif-id="{{ notification.id }}">
+                            Dismiss
+                        </button>
+                    </div>
+                    {% empty %}
+                    <div class="text-center text-muted py-5">
+                        <i class="fas fa-bell-slash fa-2x mb-2"></i>
+                        <p>No new notifications</p>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="{% static 'bootstrap-5.3.3-dist/bootstrap-5.3.3-dist/js/bootstrap.bundle.js' %}"></script>
+    <script src="{% static 'fontawesome-free-7.1.0-web/js/all.min.js' %}"></script>
+
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            // ---------------- CSRF ----------------
+            function getCookie(name) {
+                let cookieValue = null;
+                if (document.cookie && document.cookie !== '') {
+                    document.cookie.split(';').forEach(c => {
+                        c = c.trim();
+                        if (c.startsWith(name + '=')) cookieValue = decodeURIComponent(c.substring(name.length + 1));
+                    });
+                }
+                return cookieValue;
+            }
+            const csrftoken = getCookie("csrftoken");
+
+            // ---------------- Alert Helper ----------------
+            function showAlert(message, type = 'success') {
+                const alertDiv = document.createElement('div');
+                alertDiv.className = `alert alert-${type} alert-dismissible fade show`;
+                alertDiv.role = "alert";
+                alertDiv.innerHTML = `${message}<button type="button" class="btn-close" data-bs-dismiss="alert"></button>`;
+                document.body.prepend(alertDiv);
+                setTimeout(() => alertDiv.remove(), 4000);
+            }
+
+            // ---------------- Approve Modal ----------------
+            const approveModal = new bootstrap.Modal(document.getElementById('approveModal'));
+            const approveForm = document.getElementById('approveForm');
+
+            document.querySelectorAll('.approve-btn').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    const appointmentId = this.dataset.appointmentId;
+                    document.getElementById('approveAppointmentId').value = appointmentId;
+
+                    // Set min date to today
+                    document.getElementById('approveDate').min = new Date().toISOString().split('T')[0];
+                    approveModal.show();
+                });
+            });
+
+            approveForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+                const formData = new FormData(this);
+
+                // Ensure we pick the correct textarea and date/time values
+                const notes = document.getElementById('approveNotes').value;
+                const scheduledDate = document.getElementById('approveDate').value;
+                const scheduledTime = document.getElementById('approveTime').value;
+                formData.set('notes', notes);
+                formData.set('scheduled_date', scheduledDate);
+                formData.set('scheduled_time', scheduledTime);
+
+                const appointmentId = formData.get('appointment_id');
+
+                fetch(`/appointments/${appointmentId}/practitioner-approve/`, {
+                    method: 'POST',
+                    headers: { 'X-CSRFToken': csrftoken },
+                    body: formData
+                })
+                    .then(res => {
+                        if (!res.ok) {
+                            throw new Error('Network response was not ok');
+                        }
+                        return res.json();
+                    })
+                    .then(data => {
+                        if (data.success) {
+                            showAlert(data.message || 'Appointment approved!', 'success');
+                            approveModal.hide();
+
+                            // Update notification badges
+                            const badge = document.querySelector('.notification-badge');
+                            if (badge && data.unread_total !== undefined) {
+                                badge.textContent = data.unread_total;
+                                if (data.unread_total == 0) {
+                                    badge.style.display = 'none';
+                                } else {
+                                    badge.style.display = 'block';
+                                }
+                            }
+                            const sidebarBadge = document.getElementById('sidebar-unread-badge');
+                            if (sidebarBadge && data.unread_appointment !== undefined) {
+                                sidebarBadge.textContent = data.unread_appointment;
+                            }
+
+                            // Reload to show updated appointment in completed tab
+                            setTimeout(() => {
+                                location.reload();
+                            }, 1000);
+                        } else {
+                            showAlert(data.error || 'Approval failed', 'danger');
+                        }
+                    })
+                    .catch(err => {
+                        console.error('Error:', err);
+                        showAlert('Network error. Please try again.', 'danger');
+                    });
+            });
+
+            // ---------------- Other Appointment Actions ----------------
+            function handleAppointmentAction(action, appointmentId) {
+                fetch('{% url "handle_appointment_action" %}', {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRFToken': csrftoken,
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: `action=${action}&appointment_id=${appointmentId}`
+                })
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data.success) {
+                            showAlert('Action completed successfully!', 'success');
+                            location.reload();
+                        } else {
+                            showAlert(data.error || 'Action failed', 'danger');
+                        }
+                    })
+                    .catch(err => showAlert('Network error. Try again.', 'danger'));
+            }
+
+            document.querySelectorAll('.reject-btn, .complete-btn, .cancel-btn, .schedule-btn').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    const appointmentId = this.dataset.appointmentId;
+                    let action = '';
+                    if (this.classList.contains('reject-btn')) action = 'reject';
+                    else if (this.classList.contains('complete-btn')) action = 'complete';
+                    else if (this.classList.contains('cancel-btn')) action = 'cancel';
+                    else if (this.classList.contains('schedule-btn')) action = 'schedule';
+
+                    if (action === 'schedule') {
+                        document.getElementById('appointmentId').value = appointmentId;
+                        document.getElementById('scheduleDate').min = new Date().toISOString().split('T')[0];
+                        const scheduleModal = new bootstrap.Modal(document.getElementById('scheduleModal'));
+                        scheduleModal.show();
+                        return;
+                    }
+
+                    if (!confirm(`Are you sure you want to ${action} this appointment?`)) return;
+                    handleAppointmentAction(action, appointmentId);
+                });
+            });
+
+            // ---------------- Schedule Form Submission ----------------
+            const scheduleForm = document.getElementById('scheduleForm');
+            if (scheduleForm) {
+                scheduleForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    const formData = new FormData(this);
+
+                    // Ensure correct textarea/date/time IDs for schedule modal
+                    const notes = document.getElementById('scheduleNotes').value;
+                    const scheduledDate = document.getElementById('scheduleDate').value;
+                    const scheduledTime = document.getElementById('scheduleTime').value;
+                    formData.set('notes', notes);
+                    formData.set('scheduled_date', scheduledDate);
+                    formData.set('scheduled_time', scheduledTime);
+
+                    fetch('{% url "schedule_appointment" %}', {
+                        method: 'POST',
+                        headers: { 'X-CSRFToken': csrftoken },
+                        body: formData
+                    })
+                        .then(res => res.json())
+                        .then(data => {
+                            if (data.success) {
+                                showAlert('Appointment scheduled successfully!', 'success');
+                                bootstrap.Modal.getInstance(document.getElementById('scheduleModal')).hide();
+                                location.reload();
+                            } else {
+                                showAlert(data.error || 'Scheduling failed', 'danger');
+                            }
+                        });
+                });
+            }
+
+            // ---------------- Dismiss Notification Button ----------------
+            document.querySelectorAll('.dismiss-notif-btn').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    const notifId = this.dataset.notifId;
+                    const notificationItem = this.closest('.notification-item');
+
+                    fetch(`/notifications/mark-read/${notifId}/`, {
+                        method: 'POST',
+                        headers: {
+                            'X-CSRFToken': csrftoken,
+                            'Content-Type': 'application/json'
+                        }
+                    })
+                        .then(res => {
+                            if (!res.ok) {
+                                throw new Error('Network response was not ok');
+                            }
+                            return res.json();
+                        })
+                        .then(data => {
+                            if (data.success) {
+                                // Hide the notification item
+                                notificationItem.style.display = 'none';
+                                // Update the badge count if available
+                                const badge = document.querySelector('.notification-badge');
+                                if (badge && data.unread_total !== undefined) {
+                                    badge.textContent = data.unread_total;
+                                    if (data.unread_total == 0) {
+                                        badge.style.display = 'none';
+                                    }
+                                }
+                                // Update sidebar badge
+                                const sidebarBadge = document.getElementById('sidebar-unread-badge');
+                                if (sidebarBadge && data.unread_appointment !== undefined) {
+                                    sidebarBadge.textContent = data.unread_appointment;
+                                }
+                                showAlert('Notification dismissed.', 'success');
+                            } else {
+                                showAlert(data.error || 'Failed to dismiss notification.', 'danger');
+                            }
+                        })
+                        .catch(err => {
+                            console.error('Error:', err);
+                            showAlert('Network error. Please try again.', 'danger');
+                        });
+                });
+            });
+
+            // ---------------- Delete Appointment Button ----------------
+            document.querySelectorAll('.delete-appointment-btn').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    const appointmentId = this.dataset.appointmentId;
+
+                    if (!confirm('Are you sure you want to delete this completed appointment? This action cannot be undone.')) {
+                        return;
+                    }
+
+                    fetch(`/appointments/${appointmentId}/delete/`, {
+                        method: 'POST',
+                        headers: {
+                            'X-CSRFToken': csrftoken,
+                            'Content-Type': 'application/json'
+                        }
+                    })
+                        .then(res => {
+                            if (!res.ok) {
+                                throw new Error('Network response was not ok');
+                            }
+                            return res.json();
+                        })
+                        .then(data => {
+                            if (data.success) {
+                                showAlert(data.message || 'Appointment deleted successfully.', 'success');
+                                // Remove the row from the table
+                                const row = this.closest('tr');
+                                row.style.transition = 'opacity 0.3s';
+                                row.style.opacity = '0';
+                                setTimeout(() => {
+                                    row.remove();
+                                    // Reload if no more appointments
+                                    const tbody = document.querySelector('#completed tbody');
+                                    if (tbody && tbody.children.length === 0) {
+                                        location.reload();
+                                    }
+                                }, 300);
+                            } else {
+                                showAlert(data.error || 'Failed to delete appointment.', 'danger');
+                            }
+                        })
+                        .catch(err => {
+                            console.error('Error:', err);
+                            showAlert('Network error. Please try again.', 'danger');
+                        });
+                });
+            });
+
+        });
+    </script>
+
+
+
+
+</body>
+
+</html>

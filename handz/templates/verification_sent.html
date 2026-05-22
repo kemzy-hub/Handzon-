@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verification Sent</title>
+    <link rel="stylesheet" href="{% static 'bootstrap-5.3.3-dist/bootstrap-5.3.3-dist/css/bootstrap.min.css' %}">
+</head>
+
+<body class="bg-light">
+    {% include 'loader.html' %}
+
+    <div class="container d-flex justify-content-center align-items-center min-vh-100">
+        <div class="card shadow p-4" style="max-width: 400px; width: 100%;">
+            <h3 class="mb-3 text-center">Verification Sent</h3>
+            <p class="text-center">A verification code has been sent to your email address. Please check your inbox and
+                enter the code to activate your account.</p>
+            <div class="d-grid gap-2 mt-3">
+                <a href="{% url 'verify_code_page' %}" class="btn btn-primary">Enter Verification Code</a>
+            </div>
+        </div>
+    </div>
+    <script src="{% static 'bootstrap-5.3.3-dist/bootstrap-5.3.3-dist/js/bootstrap.bundle.js' %}"></script>
+</body>
+
+</html>

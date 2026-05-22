@@ -1,0 +1,884 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Adults Section - Services{% endblock %}
+
+{% block body_style %}
+position: relative;
+color: white;
+z-index: 0;
+background-image: url("{% static 'images/happy-senior-couple.jpg' %}");
+background-repeat: no-repeat;
+background-size: cover;
+background-position: center;
+{% endblock %}
+
+{% block extra_css %}
+.page-title {
+padding: 4rem 0 2rem;
+text-align: center;
+}
+
+.page-title h1 {
+font-weight: 700;
+font-size: 2.5rem;
+}
+
+.page-title p {
+font-size: 1.2rem;
+opacity: 0.9;
+}
+
+.services-grid {
+padding: 3rem 0;
+}
+
+.service-link-card {
+display: flex;
+align-items: center;
+justify-content: center;
+background: rgba(255, 255, 255, 0.1);
+border: 1px solid rgba(255, 255, 255, 0.2);
+backdrop-filter: blur(2px);
+border-radius: 8px;
+padding: 1.5rem;
+text-align: center;
+color: white;
+text-decoration: none;
+transition: background 0.3s, transform 0.3s;
+height: 100%;
+font-weight: 500;
+cursor: pointer;
+}
+
+button.service-link-card {
+background: transparent;
+width: 100%;
+border: none;
+color: inherit;
+font-size: 1rem;
+transition: color 0.3s;
+}
+
+.service-link-card:hover {
+background: rgba(255, 255, 255, 0.2);
+transform: translateY(-5px);
+color: white;
+text-decoration: none;
+}
+
+.service-link-card.consultation-card {
+background-color: #28a745;
+border-color: #28a745;
+}
+
+.service-link-card.consultation-card:hover {
+background-color: #ffff;
+color: #28a745;
+}
+
+.modal-body p {
+font-size: 1rem;
+line-height: 1.6;
+color: black !important;
+text-align: justify;
+}
+{% endblock %}
+
+{% block content %}
+<div class="page-title">
+    <div class="container d-flex flex-column align-items-center">
+        <h1>ADULTS SECTION</h1>
+        <p><b>These services are dietary and medical managements;</b></p>
+    </div>
+</div>
+
+<div class="container services-grid">
+    <div class="row justify-content-center g-4">
+        <div class="col-lg-3 col-md-4 col-sm-6 mt-3">
+            <button type="button" class="service-link-card" data-bs-toggle="modal"
+                data-bs-target="#hypertensionModal">Hypertension</button>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 mt-3">
+            <button type="button" class="service-link-card" data-bs-toggle="modal"
+                data-bs-target="#highCholesterolModal">High Cholesterol</button>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 mt-3">
+            <button type="button" class="service-link-card" data-bs-toggle="modal"
+                data-bs-target="#diabetesModal">Diabetes</button>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 mt-3">
+            <button type="button" class="service-link-card" data-bs-toggle="modal"
+                data-bs-target="#ulcerModal">Ulcer</button>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 mt-3">
+            <button type="button" class="service-link-card" data-bs-toggle="modal"
+                data-bs-target="#lowBloodPressureModal">Low blood pressure</button>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 mt-3">
+            <button type="button" class="service-link-card" data-bs-toggle="modal"
+                data-bs-target="#pileModal">Pile</button>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 mt-3">
+            <button type="button" class="service-link-card" data-bs-toggle="modal"
+                data-bs-target="#enlargedProstateModal">Enlarged Prostate</button>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 mt-3">
+            <button type="button" class="service-link-card" data-bs-toggle="modal"
+                data-bs-target="#anaemiaModal">Anaemia</button>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 mt-3">
+            <button type="button" class="service-link-card" data-bs-toggle="modal"
+                data-bs-target="#kidneyDiseaseModal">Kidney Disease</button>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 mt-3">
+            <button type="button" class="service-link-card" data-bs-toggle="modal"
+                data-bs-target="#liverDiseaseModal">Liver Disease</button>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 mt-3">
+            <button type="button" class="service-link-card" data-bs-toggle="modal"
+                data-bs-target="#thyroidDiseaseModal">Thyroid Disease</button>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 mt-3">
+            <button type="button" class="service-link-card" data-bs-toggle="modal"
+                data-bs-target="#arthritisModal">Arthritis</button>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 mt-3">
+            <button type="button" class="service-link-card" data-bs-toggle="modal"
+                data-bs-target="#overweightObesityModal">Overweight/Obesity</button>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 mt-3">
+            <button type="button" class="service-link-card" data-bs-toggle="modal" data-bs-target="#lowWeightModal">Low
+                Weight</button>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 mt-3">
+            <button type="button" class="service-link-card" data-bs-toggle="modal"
+                data-bs-target="#foodAllergyModal">Food Allergy</button>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 mt-3">
+            <a href="/consultation" class="service-link-card consultation-card">Consultation</a>
+        </div>
+    </div>
+</div>
+
+<!-- Hypertension Modal -->
+<div class="modal fade" id="hypertensionModal" tabindex="-1">
+    <div class="modal-dialog mt-3">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title text-black">Hypertension</h3>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-black">
+                <p class="text-black">
+                    Hypertension is a health condition with dangerously high blood pressure.
+                    It's often called the silent killer because symptoms are rare.
+                    Many people don't know they have it until complications arise.
+                    Regular checkups are important to detect it early and act.<br>
+
+                    It can damage the heart, kidneys, brain, and other organs.
+                    Stress, poor diet, smoking, and genetics increase the risk factors.
+                    Eating too much salt and fatty food worsens the condition.
+                    Obesity and lack of exercise also contribute to this disease.<br>
+
+                    To manage it, people must follow a healthy daily lifestyle.
+                    Doctors often prescribe medications and recommend regular physical activities too.
+                    Eating fruits, vegetables, and drinking water helps control blood pressure.
+                    Avoiding alcohol and tobacco also protects the heart and arteries.<br>
+
+                    Hypertension can lead to strokes, heart attacks, and sudden death.
+                    That's why awareness, prevention, and control are very important today.
+                    It affects millions worldwide, both old people and younger adults.
+                    Let's take action early and live longer, healthier, and happier.
+
+                <h5>Hypertension Regimen:</h5>
+                <ul type="disc" class="p-4">
+                    <li>Reduce salt intake</li>
+                    <li>Ensure adequate sleep at least 8 hr daily</li>
+                    <li>Nil fries</li>
+                    <li>Sparing oil intake</li>
+                </ul>
+                <h6>
+                    (For an individualized and more comprehensive diet therapy, a booked consultation with any of
+                    our Healthcare Professionals is recommended)
+                </h6>
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- High Cholesterol Modal -->
+<div class="modal fade" id="highCholesterolModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title text-black">High Cholesterol</h3>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-black">
+                <p class="text-black">
+                    High cholesterol is a serious health issue affecting many people.
+                    It occurs when fatty substances build up inside the blood vessels.
+                    This buildup can block blood flow, increasing the risk of disease
+                    Too much cholesterol can lead to heart attacks and strokes<br>
+
+                    There are two types: LDL, the bad one, and HDL, the good
+                    LDL causes blockages, while HDL helps remove excess cholesterol.
+                    Eating fatty and processed foods raises LDL in the body.
+                    Lack of exercise and poor lifestyle habits also make it worse<br>
+
+                    Family history can increase your chances of having high cholesterol.
+                    Regular medical check-ups can help detect it before it worsens.
+                    Doctors often recommend a healthy diet and regular physical activity.
+                    Foods like oats, fruits, and vegetables help lower cholesterol levels.<br>
+
+                    Sometimes, medication is needed when lifestyle changes are not enough.
+                    Ignoring high cholesterol can silently damage organs over many year.
+                    With awareness and action, it can be controlled or prevented.
+                    Start today—eat healthy, stay active, and protect your heart always.
+
+                </p>
+                <h5>High cholesterol Regimen:</h5>
+                <ul type="disc" class="p-4">
+                    <li>Less meat More of fish</li>
+                    <li>Nil heavy meals as dinner</li>
+                    <li>Nil fries</li>
+                    <li>Sparing oil intake</li>
+                </ul>
+                <h6>
+                    (For an individualized and more comprehensive diet therapy, a booked consultation with any of<br>
+                    our Healthcare Professionals is recommended)
+                </h6>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Diabetes Modal -->
+<div class="modal fade" id="diabetesModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title text-black">Diabetes</h3>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-black">
+                <p class="text-black">
+                    Diabetes is a chronic health condition affecting blood sugar levels.
+                    It occurs when the body cannot produce or use insulin properly.
+                    There are two main types of diabetes: Type 1 and Type 2.
+                    Type 1 is common in children and requires daily insulin shots.
+                    Type 2 often develops in adults and is linked to lifestyle habits.<br>
+                    High sugar levels in the blood can damage body organs over time.
+                    The eyes, kidneys, heart, and nerves are most commonly affected.
+                    Early signs include frequent urination, thirst, tiredness, and blurred vision.<br>
+                    Doctors use blood tests to check sugar levels for diagnosis.
+                    Healthy eating, regular exercise, and medicine help manage the disease.
+                    People with diabetes must avoid too much sugar and fatty foods.
+                    Checking blood sugar regularly is also very important for safety.<br>
+                    Untreated diabetes can lead to stroke, heart failure, or blindness.
+                    Children and adults should be taught about healthy food choices.
+                    Raising awareness helps reduce new cases and saves many lives.
+                    With proper care, people with diabetes can live long, full lives.
+                </p>
+                <h5>Diabetes Regimen:</h5>
+                <ul type="disc" class="p-4">
+                    <li>Avoid cassava based food</li>
+                    <li>Ensure meal spacing</li>
+                    <li>Nil late night dinner</li>
+                    <li>Nil fries</li>
+                    <li>Nil sugar or fizzy drinks</li>
+                </ul>
+                <h6>
+                    (For an individualized and more comprehensive diet therapy, a booked consultation with any of<br>
+                    our Healthcare Professionals is recommended)
+                </h6>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Ulcer Modal -->
+<div class="modal fade" id="ulcerModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title text-black">Ulcer</h3>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-black">
+                <p class="text-black">
+                    Ulcer is a sore that develops on the lining of the stomach.
+                    It can also affect the small intestine or even the esophagus.
+                    Common causes include infection with Helicobacter pylori bacteria.
+                    Frequent use of pain relievers like aspirin can also lead to ulcers.
+                    Stress and spicy foods do not cause ulcers but may worsen them.<br>
+                    Symptoms often include burning stomach pain and a feeling of fullness.
+                    Some people experience nausea, bloating, or frequent belching as well.
+                    The pain might improve or worsen with eating or drinking.
+                    If left untreated, ulcers can lead to internal bleeding or perforation.<br>
+                    Diagnosis is usually done through endoscopy or a special breath test.
+                    Treatment often includes antibiotics and medications to reduce stomach acid.
+                    Eating smaller meals and avoiding trigger foods can provide relief.
+                    Drinking alcohol or smoking cigarettes can slow down the healing process.<br>
+                    People with ulcers should avoid late-night meals and caffeinated drinks.
+                    Doctors may recommend lifestyle changes in addition to medications.
+                    With proper care, most ulcers heal within a few weeks completely.
+
+                </p>
+                <h5>Ulcer Regimen:</h5>
+                <ul type="disc" class="p-4">
+                    <li>Avoid foods with high roughage</li>
+                    <li>Take small frequent meals</li>
+                    <li>Nil late night dinner</li>
+                    <li>Nil fries</li>
+                    <li>Minimal intake of pepper and spices</li>
+                </ul>
+                <h6>
+                    (For an individualized and more comprehensive diet therapy, a booked consultation with any of<br>
+                    our Healthcare Professionals is recommended)
+                </h6>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Low Blood Pressure Modal -->
+<div class="modal fade" id="lowBloodPressureModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title text-black">Low Blood Pressure</h3>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-black">
+                <p class="text-black">
+                    Low blood pressure, also called hypotension, occurs when blood flow drops,
+                    too low to deliver enough oxygen and nutrients to vital organs
+                    like the brain, heart, and kidneys which can lead to fainting
+                    or dizziness, especially when a person stands up quickly from rest.<br>
+
+                    Some people naturally have low blood pressure and show no symptoms,
+                    while others may experience fatigue, nausea, or even blurred vision.
+                    It can be caused by dehydration, blood loss, or heart problems
+                    and even certain medications like diuretics or antidepressants too.<br>
+
+                    Doctors usually measure it with a cuff around the upper arm
+                    and a reading below 90/60 mmHg is considered very low.<br>
+                    Treatment depends on the cause and severity of the condition
+                    but may include more fluids, salty foods, or medication changes.<br>
+
+                    Staying hydrated and avoiding sudden posture changes helps prevent it
+                    especially in older adults or people with known heart conditions.
+                    Low blood pressure is not always dangerous unless it causes symptoms
+                    so regular monitoring and medical advice are always very important.
+                </p>
+
+                <h5>Low Blood Pressure Regimen:</h5>
+                <ul type="disc" class="p-4">
+                    <li>Increase salt intake in foods</li>
+                    <li>Coffee intake recommended</li>
+                    <li>Increased physical activity</li>
+                </ul>
+                <h6>
+                    (For an individualized and more comprehensive diet therapy, a booked consultation with any of<br>
+                    our Healthcare Professionals is recommended)
+                </h6>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Pile Modal -->
+<div class="modal fade" id="pileModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title text-black">Piles</h3>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-black">
+                <p class="text-black">
+                    Piles, also known as hemorrhoids, are swollen blood vessels in the anus.
+                    They are caused by pressure from straining during bowel movements or pregnancy.
+                    This condition is common among adults and can be internal or external.
+                    Internal piles occur inside the rectum and are usually painless but bleed.
+                    External piles develop under the skin around the anus and can be painful.<br>
+                    Symptoms often include itching, discomfort, swelling, and sometimes rectal bleeding.
+                    Sitting for long hours or chronic constipation can make piles worse.
+                    Diet low in fiber and inadequate water intake may also contribute.
+                    To prevent piles, it is important to eat high-fiber foods regularly.<br>
+                    Drinking plenty of water and exercising help soften stools and reduce pressure.
+                    Treatment depends on severity and may include creams, warm baths, or surgery.
+                    Over-the-counter ointments can relieve itching, swelling, and mild inflammation.<br>
+                    In serious cases, doctors may recommend rubber band ligation or laser treatment.
+                    Maintaining good hygiene and avoiding straining while passing stool is essential.
+                    Piles are not life-threatening but can affect quality of life significantly.
+                    Early diagnosis and healthy lifestyle changes can help manage and prevent piles.
+                </p>
+
+                <h5>Piles Regimen:</h5>
+                <ul type="disc" class="p-4">
+                    <li>Avoid foods with high residue</li>
+                    <li>Increase veggie intake</li>
+                    <li>Nil late night dinner</li>
+                    <li>Nil fries</li>
+                    <li>Nil sugar or fizzy drinks</li>
+                </ul>
+                <h6>
+                    (For an individualized and more comprehensive diet therapy, a booked consultation with any of<br>
+                    our Healthcare Professionals is recommended)
+                </h6>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Enlarged Prostate Modal -->
+<div class="modal fade" id="enlargedProstateModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title text-black">Enlarged Prostate</h3>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-black">
+                <p class="text-black">
+                    Enlarged prostate, also called benign prostatic hyperplasia, affects many men
+                    especially those aged fifty and above, causing urinary difficulties
+                    like frequent urge to urinate, especially at night or early morning
+                    and weak urine stream that stops and starts during urination.<br>
+
+                    This condition is not cancerous but can be very discomforting
+                    as it may lead to incomplete bladder emptying over time.
+                    It occurs when the prostate gland grows larger and presses
+                    against the urethra, the tube that carries urine out of the body.
+                    The exact cause is unknown, but aging and hormonal changes
+                    like increased levels of dihydrotestosterone may contribute to it.<br>
+
+                    Family history and lifestyle can also increase one's risk level.
+                    Doctors usually perform tests like rectal exams and ultrasounds.
+                    Treatment may involve lifestyle changes, medications or surgery
+                    depending on how severe the symptoms are in the patient.
+                    Alpha-blockers help relax prostate muscles for easier urination
+                    while surgery like TURP removes part of the enlarged tissue.
+
+                </p>
+                <h5>Enlarged Prostate Regimen:</h5>
+                <ul type="disc" class="p-4">
+                    <li>Avoid cow's milk</li>
+                    <li>Increase veggie intake</li>
+                    <li>Natural spices intake recommended</li>
+                    <li>Nil fries</li>
+                    <li>Nil sugar or fizzy drinks</li>
+                </ul>
+                <h6>
+                    (For an individualized and more comprehensive diet therapy, a booked consultation with any of<br>
+                    our Healthcare Professionals is recommended)
+                </h6>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Anaemia Modal -->
+<div class="modal fade" id="anaemiaModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title text-black">Anaemia</h3>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-black">
+                <p class="text-black">
+                    Anaemia is a medical condition where the blood lacks enough healthy cells
+                    to carry sufficient oxygen to the body's tissues and organs.
+                    It often results in fatigue, weakness, and shortness of breath,
+                    making even simple tasks feel tiring and overwhelming at times.
+                    The most common cause is a deficiency in iron within the body,
+                    though it can also result from chronic diseases or vitamin loss.<br>
+                    Women and children are especially at risk due to menstruation and growth.
+                    Dietary habits, blood loss, and inherited disorders can also contribute.
+                    Some people may experience dizziness, cold hands and feet, or pale skin,
+                    while others may show no symptoms until the condition worsens.<br>
+                    Diagnosis is done through blood tests to check haemoglobin levels,
+                    and treatment usually depends on the root cause identified.
+                    Iron supplements, improved nutrition, or medical interventions may help,
+                    but ignoring anaemia can lead to serious health complications.<br>
+                    Prevention includes eating iron-rich foods like meat, beans, and spinach,
+                    and regular checkups can help detect it early for quick action.
+
+                </p>
+                <h5>Anaemia Regimen:</h5>
+                <ul type="disc" class="p-4">
+                    <li>Increase iron intake in foods</li>
+                    <li>Increase veggie intake</li>
+                    <li>Liver is recommended</li>
+                    <li>Fruits rich in Vitamin C is recommended such as guava, watermelon, orange</li>
+                </ul>
+                <h6>
+                    (For an individualized and more comprehensive diet therapy, a booked consultation with any of<br>
+                    our Healthcare Professionals is recommended)
+                </h6>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Kidney Disease Modal -->
+<div class="modal fade" id="kidneyDiseaseModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title text-black">Kidney Disease</h3>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-black">
+                <p class="text-black">
+                    Kidney diseases are serious conditions that affect many people globally.
+                    They occur when the kidneys can no longer filter waste from blood.
+                    Chronic kidney disease develops slowly and worsens over time.
+                    It may not show symptoms until the damage is very advanced.
+                    High blood pressure and diabetes are the leading causes of kidney failure<br>
+
+                    Other causes include infections, inherited disorders, and prolonged use of painkillers.
+                    Swelling in the legs, fatigue, and changes in urine may be signs.
+                    Doctors often diagnose kidney disease using blood and urine tests.
+                    Early detection and lifestyle changes can slow down kidney damage.
+                    A healthy diet with less salt helps protect the kidneys from harm.<br>
+                    Patients may need medications to control blood pressure and other symptoms.
+                    In severe cases, dialysis or a kidney transplant becomes necessary.
+                    Dialysis uses a machine to clean the blood when kidneys fail.
+                    A kidney transplant offers hope but requires a matching donor<br>
+                    Preventing kidney disease starts with drinking water and regular checkups.
+                    Let's care for our kidneys—they quietly work to keep us alive.
+
+                </p>
+                <h5>Kidney Diseases Regimen:</h5>
+                <ul type="disc" class="p-4">
+                    <li>Minimal intake of beans, banana</li>
+                    <li>Reduce intake of watermelon</li>
+                    <li>Reduce intake of nuts</li>
+                    <li>More of fish less of meat</li>
+                    <li>Egg white is recommended</li>
+                </ul>
+                <h6>
+                    (For an individualized and more comprehensive diet therapy, a booked consultation with any of<br>
+                    our Healthcare Professionals is recommended)
+                </h6>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Liver Disease Modal -->
+<div class="modal fade" id="liverDiseaseModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title text-black">Liver Disease</h3>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-black">
+                <p class="text-black">
+                    Liver diseases affect the proper functioning of the human liver.
+                    They include hepatitis, cirrhosis, fatty liver, and liver cancer.
+                    Most liver problems are caused by viruses, alcohol, or poor diet.
+                    Hepatitis B and C are viral infections that damage liver cells.<br>
+                    Cirrhosis occurs when healthy liver tissue is replaced by scar tissue.
+                    Alcohol abuse is one of the leading causes of liver cirrhosis.
+                    Fatty liver disease is common among people who are overweight.
+                    Sometimes, liver disease can also be inherited from parents.<br>
+                    Symptoms include yellowing of eyes, fatigue, and abdominal pain.
+                    Some liver diseases progress silently with little or no symptoms.
+                    Blood tests and imaging are used to detect liver conditions early.
+                    Lifestyle changes and medications can help manage mild liver diseases.<br>
+                    Liver transplants may be needed in cases of severe damage.
+                    To protect the liver, people should avoid alcohol and eat healthy.
+                    Vaccinations against hepatitis can also help prevent liver infections.
+                    Regular check-ups are important to keep the liver in good health.
+
+                </p>
+                <h5>Liver Diseases Regimen:</h5>
+                <ul type="disc" class="p-4">
+                    <li>Less meat More of fish</li>
+                    <li>Nil heavy meals as dinner</li>
+                    <li>Nil fizzy drinks</li>
+                    <li>Nil fries</li>
+                    <li>Sparing oil intake</li>
+                </ul>
+                <h6>
+                    (For an individualized and more comprehensive diet therapy, a booked consultation with any of<br>
+                    our Healthcare Professionals is recommended)
+                </h6>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Thyroid Disease Modal -->
+<div class="modal fade" id="thyroidDiseaseModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title text-black">Thyroid Disease</h3>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-black">
+                <p class="text-black">
+                    Thyroid diseases are conditions that affect the thyroid gland's function.
+                    This small butterfly-shaped gland is located in the neck area.
+                    It plays a vital role in regulating metabolism and body energy.
+                    Common thyroid diseases include hypothyroidism and hyperthyroidism in people.
+                    Hypothyroidism slows down body functions and causes weight gain.
+                    Hyperthyroidism speeds up processes, often leading to rapid heartbeat<br>
+                    Other disorders include thyroid nodules and thyroid cancer growths.
+                    Thyroid issues can result from autoimmune diseases like Hashimoto's
+                    Graves' disease is a common cause of hyperthyroidism in women.
+                    Symptoms vary widely and may include fatigue, anxiety, or hair loss<br>
+                    Early diagnosis is important to prevent long-term complications or discomfort.
+                    Doctors usually check TSH levels in the blood for diagnosis.
+                    Treatments may involve medication, surgery, or radioactive iodine therapy.
+                    Healthy iodine intake can help support good thyroid function.<br>
+                    Regular checkups are advised, especially with a family history.
+                    Awareness of thyroid health promotes early care and better outcomes.
+
+                </p>
+                <h5>Thyroid Diseases Regimen:</h5>
+                <ul type="disc" class="p-4">
+                    <li>Iodized salt is recommended</li>
+                    <li>Sea foods are recommended</li>
+                    <li>Intake of kelp or sea weed is recommended</li>
+                    <li>Nil fries</li>
+                </ul>
+                <h6>
+                    (For an individualized and more comprehensive diet therapy, a booked consultation with any of<br>
+                    our Healthcare Professionals is recommended)
+                </h6>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Arthritis Modal -->
+<div class="modal fade" id="arthritisModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title text-black">Arthritis</h3>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-black">
+                <p class="text-black">
+                    Arthritis is a common condition that affects the joints badly.
+                    It causes pain, swelling, and stiffness, making movement difficult.
+                    People of all ages can have it, though it's more common in elders.
+                    There are different types, with osteoarthritis and rheumatoid being the most known.
+                    Osteoarthritis occurs when cartilage wears down over time in the joints.<br>
+                    Rheumatoid arthritis is an autoimmune disease that attacks the joints.
+                    Symptoms often worsen with age and can affect daily activities.
+                    Morning stiffness, joint tenderness, and fatigue are usual signs noticed.
+                    While arthritis has no cure, treatment can help manage symptoms well.
+                    Exercise, medication, and physical therapy are helpful for many people.
+                    Eating a healthy diet also supports joint health and reduces flare-ups.<br>
+                    Overweight individuals are at higher risk due to pressure on joints.
+                    Doctors may suggest joint replacement surgery in very severe cases.
+                    Living with arthritis requires patience, lifestyle changes, and regular care.
+                    Support groups and family encouragement can ease the emotional stress.
+                    Early diagnosis can help control arthritis and protect joint function longer.
+
+                </p>
+                <h5>Arthritis Regimen:</h5>
+                <ul type="disc" class="p-4">
+                    <li>Nil sugar or fizzy drinks</li>
+                    <li>Natural spices is recommended</li>
+                    <li>Nil heavy meals as dinner</li>
+                    <li>Nil fries</li>
+                    <li>Sparing oil intake</li>
+                </ul>
+                <h6>
+                    (For an individualized and more comprehensive diet therapy, a booked consultation with any of<br>
+                    our Healthcare Professionals is recommended)
+                </h6>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Overweight/Obesity Modal -->
+<div class="modal fade" id="overweightObesityModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title text-black">Overweight/Obesity</h3>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-black">
+                <p class="text-black">
+                    Overweight and obesity are major health problems around the world today.
+                    They occur when the body stores more fat than it needs.
+                    Unhealthy eating habits are one of the leading causes of obesity.
+                    Lack of physical activity also contributes to rapid weight gain.
+                    Children and adults alike can be affected by this condition.<br>
+                    Sugary drinks, junk food, and big portions make things worse.
+                    Obesity increases the risk of diseases like diabetes and hypertension.
+                    It can also cause joint pain and breathing problems at night.
+                    People with obesity may suffer from low self-esteem or depression.
+                    Prevention starts with eating balanced meals rich in fruits and vegetables.<br>
+                    Regular exercise like walking, dancing, or playing sports is important.
+                    Parents should teach children healthy habits from a young age.
+                    Governments can help by regulating ads for unhealthy food items.
+                    Schools should serve meals that are both nutritious and affordable.<br>
+                    Being overweight is not just about looks but about staying healthy.
+                    We can fight obesity by making better lifestyle choices everyday.
+
+                </p>
+                <h5>Overweight/Obesity Regimen:</h5>
+                <ul type="disc" class="p-4">
+                    <li>Increased physical activity is recommended</li>
+                    <li>Food portion control is recommended</li>
+                    <li>Nil fizzy drinks</li>
+                    <li>Nil fries</li>
+                    <li>Sparing oil intake</li>
+                </ul>
+                <h6>
+                    (For an individualized and more comprehensive diet therapy, a booked consultation with any of<br>
+                    our Healthcare Professionals is recommended)
+                </h6>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Low Weight Modal -->
+<div class="modal fade" id="lowWeightModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title text-black">Low Weight</h3>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-black">
+                <p class="text-black">
+                    Low weight is often seen as a sign of good health.
+                    But when too low, it can become a serious concern.
+                    People with low weight may lack strength and energy.
+                    Their bodies may not get enough nutrients to function well<br>
+                    In children, it can affect growth and brain development.
+                    Low weight can result from poor diet or illness.
+                    Some lose weight due to stress or emotional problems.
+                    Others may suffer from eating disorders like anorexia nervosa.<br>
+                    It is important to eat balanced meals every single day.
+                    Doctors can help find the cause and give good advice.
+                    Exercise is good, but must be done with proper eating.
+                    Underweight people may feel cold, tired, or get sick often.<br>
+                    A strong body needs enough fat, muscle, and vital nutrients.
+                    Support from family can help people gain healthy weight again.
+                    Low weight is not always a sign of beauty or fitness.
+                    We must care for our bodies with love and attention daily.
+
+                </p>
+                <h5>Low Weight Regimen:</h5>
+                <ul type="disc" class="p-4">
+                    <li>Increase food portion</li>
+                    <li>Change meal pattern</li>
+                    <li>Increase sleep time to at least 10 hrs dly</li>
+                    <li>Increase water intake to at least 3L</li>
+                </ul>
+                <h6>
+                    (For an individualized and more comprehensive diet therapy, a booked consultation with any of<br>
+                    our Healthcare Professionals is recommended)
+                </h6>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Food Allergy Modal -->
+<div class="modal fade" id="foodAllergyModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title text-black">Food Allergy</h3>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-black">
+                <p class="text-black">
+                    Food allergy is a reaction some people have to certain foods.
+                    It happens when the immune system mistakes food as a threat.
+                    Common food allergens include peanuts, milk, eggs, and shellfish.
+                    Even a tiny amount of the food can cause a reaction.
+                    Some reactions are mild like itching or a skin rash.
+                    Others can be serious, like breathing problems or dizziness.<br>
+                    Anaphylaxis is a severe allergic reaction that can be life-threatening.
+                    People with food allergies must always check food labels carefully.
+                    They often carry epinephrine pens in case of an emergency.
+                    Children with food allergies need extra care in schools and homes.
+                    It's important to educate others about how to avoid cross-contact.
+                    Food allergies are different from food intolerance or food poisoning.
+                    There is no cure, only strict avoidance of trigger foods<br>
+                    Doctors may do skin tests or blood tests for diagnosis.
+                    Support from family and friends helps people manage allergies better.
+                    Living safely with food allergies requires awareness and responsibility daily.
+
+                </p>
+                <h5>Food Allergy Regimen:</h5>
+                <ul type="disc" class="p-4">
+                    <li>Identify triggers.</li>
+                    <li>Reduce food varieties during diet therapy using elimination diet</li>
+                </ul>
+                <h6>
+                    (For an individualized and more comprehensive diet therapy, a booked consultation with any of<br>
+                    our Healthcare Professionals is recommended)
+                </h6>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

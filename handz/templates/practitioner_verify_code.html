@@ -1,0 +1,446 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Your Account - Practitioner Portal</title>
+    <link rel="stylesheet" href="{% static 'bootstrap-5.3.3-dist/bootstrap-5.3.3-dist/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Custom Colors & Themes */
+        :root {
+            --handzon-green: #28a745;
+            --handzon-green-dark: #218838;
+            --handzon-green-light: #d4edda;
+            --bs-body-bg: #f0f2f5;
+            --bs-body-color: #333;
+        }
+
+        body {
+            background-color: var(--bs-body-bg);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            color: var(--bs-body-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navbar & Header */
+        .bg-handzon-green {
+            background-color: var(--handzon-green) !important;
+        }
+
+        /* Verification Card */
+        .verification-card {
+            border: none;
+            border-radius: 1rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            overflow: hidden;
+        }
+
+        .verification-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .verification-header {
+            background: linear-gradient(135deg, var(--handzon-green), var(--handzon-green-dark));
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .verification-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .code-input-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 2rem 0;
+        }
+
+        .code-input {
+            width: 50px;
+            height: 60px;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .code-input:focus {
+            border-color: var(--handzon-green);
+            box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.25);
+            outline: none;
+        }
+
+        .btn-handzon-green {
+            background-color: var(--handzon-green);
+            border-color: var(--handzon-green);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-handzon-green:hover {
+            background-color: var(--handzon-green-dark);
+            border-color: var(--handzon-green-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .resend-link {
+            color: var(--handzon-green);
+            text-decoration: none;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .resend-link:hover {
+            color: var(--handzon-green-dark);
+            text-decoration: underline;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite ease-in-out;
+        }
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            10%,
+            30%,
+            50%,
+            70%,
+            90% {
+                transform: translateX(-5px);
+            }
+
+            20%,
+            40%,
+            60%,
+            80% {
+                transform: translateX(5px);
+            }
+        }
+
+        .shake {
+            animation: shake 0.5s ease-in-out;
+        }
+
+        .countdown {
+            font-weight: bold;
+            color: var(--handzon-green);
+        }
+
+        /* Success State */
+        .success-state {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .success-icon {
+            font-size: 4rem;
+            color: var(--handzon-green);
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: auto;
+            padding: 1.5rem 0;
+            background-color: white;
+            border-top: 1px solid #eaeaea;
+        }
+    </style>
+</head>
+
+<body>
+    {% include 'loader.html' %}
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-handzon-green">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-heartbeat me-2"></i>MediCare Portal
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="#"><i class="fas fa-question-circle me-1"></i> Help Center</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <div class="verification-card fade-in">
+                    <div class="verification-header">
+                        <i class="fas fa-shield-alt verification-icon"></i>
+                        <h2 class="mb-2">Verify Your Account</h2>
+                        <p class="mb-0">Enter the verification code sent to your email</p>
+                    </div>
+
+                    <div class="card-body p-4 p-md-5">
+                        <!-- Verification Form -->
+                        <form id="verificationForm" method="POST" action="{% url 'practitioner_verify_code' %}">
+                            {% csrf_token %}
+
+                            <div class="mb-4 text-center">
+                                <p class="mb-3">We've sent a 6-digit verification code to:</p>
+                                <p class="fw-bold text-primary">{{ email }}</p>
+                                <p class="small text-muted">Please check your inbox and enter the code below.</p>
+                            </div>
+
+                            <!-- Code Inputs -->
+                            <div class="code-input-container">
+                                <input type="text" class="code-input" maxlength="1" data-index="1" autocomplete="off">
+                                <input type="text" class="code-input" maxlength="1" data-index="2" autocomplete="off">
+                                <input type="text" class="code-input" maxlength="1" data-index="3" autocomplete="off">
+                                <input type="text" class="code-input" maxlength="1" data-index="4" autocomplete="off">
+                                <input type="text" class="code-input" maxlength="1" data-index="5" autocomplete="off">
+                                <input type="text" class="code-input" maxlength="1" data-index="6" autocomplete="off">
+                            </div>
+
+                            <!-- Hidden field for the complete code -->
+                            <input type="hidden" id="verificationCode" name="verification_code">
+
+                            <!-- Error Message -->
+                            <div id="errorMessage" class="alert alert-danger d-none" role="alert">
+                                <i class="fas fa-exclamation-triangle me-2"></i>
+                                <span id="errorText">The verification code you entered is incorrect. Please try
+                                    again.</span>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <div class="d-grid gap-2 mt-4">
+                                <button type="submit" class="btn btn-handzon-green btn-lg" id="verifyButton">
+                                    <i class="fas fa-check-circle me-2"></i> Verify Account
+                                </button>
+                            </div>
+
+                            <!-- Resend Code -->
+                            <div class="text-center mt-4">
+                                <p class="mb-2">Didn't receive the code?</p>
+                                <a id="resendLink" class="resend-link">
+                                    <i class="fas fa-redo me-1"></i> Resend Verification Code
+                                </a>
+                                <p class="small text-muted mt-2">
+                                    New code will be sent in: <span id="countdown" class="countdown">60</span> seconds
+                                </p>
+                            </div>
+                        </form>
+
+                        <!-- Success State (Initially Hidden) -->
+                        <div id="successState" class="success-state">
+                            <i class="fas fa-check-circle success-icon"></i>
+                            <h3 class="text-success mb-3">Verification Successful!</h3>
+                            <p class="mb-4">Your account has been successfully verified. You can now access all features
+                                of the practitioner portal.</p>
+                            <div class="d-grid gap-2 col-8 mx-auto">
+                                <a href="{% url 'dashboard' %}" class="btn btn-handzon-green">
+                                    <i class="fas fa-tachometer-alt me-2"></i> Go to Dashboard
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Help -->
+                <div class="card border-0 bg-light mt-4 fade-in">
+                    <div class="card-body text-center p-4">
+                        <h5 class="card-title">Need Help?</h5>
+                        <p class="card-text">If you're having trouble verifying your account, contact our support team.
+                        </p>
+                        <a href="#" class="btn btn-outline-primary">
+                            <i class="fas fa-headset me-2"></i> Contact Support
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container text-center">
+            <p class="mb-0 text-muted">&copy; 2023 MediCare Portal. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="{% static 'bootstrap-5.3.3-dist/bootstrap-5.3.3-dist/js/bootstrap.bundle.js' %}"></script>
+    <script src="{% static 'script.js' %}"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const codeInputs = document.querySelectorAll('.code-input');
+            const verificationCode = document.getElementById('verificationCode');
+            const verifyButton = document.getElementById('verifyButton');
+            const errorMessage = document.getElementById('errorMessage');
+            const resendLink = document.getElementById('resendLink');
+            const countdownElement = document.getElementById('countdown');
+            const successState = document.getElementById('successState');
+            const verificationForm = document.getElementById('verificationForm');
+
+            let countdown = 60;
+            let canResend = false;
+
+            // Focus on first input
+            codeInputs[0].focus();
+
+            // Handle code input navigation
+            codeInputs.forEach((input, index) => {
+                input.addEventListener('input', function () {
+                    // Auto-advance to next input
+                    if (this.value.length === 1 && index < codeInputs.length - 1) {
+                        codeInputs[index + 1].focus();
+                    }
+
+                    updateVerificationCode();
+                });
+
+                input.addEventListener('keydown', function (e) {
+                    // Handle backspace to move to previous input
+                    if (e.key === 'Backspace' && this.value.length === 0 && index > 0) {
+                        codeInputs[index - 1].focus();
+                    }
+                });
+            });
+
+            // Update the hidden verification code field
+            function updateVerificationCode() {
+                let code = '';
+                codeInputs.forEach(input => {
+                    code += input.value;
+                });
+                verificationCode.value = code;
+
+                // Enable button if all inputs are filled
+                verifyButton.disabled = code.length !== 6;
+            }
+
+            // Handle form submission
+
+            verificationForm.addEventListener('submit', function (e) {
+
+            });
+
+            // Replace with this simpler version:
+            verificationForm.addEventListener('submit', function (e) {
+                // Just ensure the code is 6 digits before submitting
+                if (verificationCode.value.length !== 6) {
+                    e.preventDefault();
+                    errorMessage.classList.remove('d-none');
+                    verificationForm.classList.add('shake');
+
+                    setTimeout(() => {
+                        verificationForm.classList.remove('shake');
+                    }, 500);
+                    return;
+                }
+
+                // Form will submit to Django view for actual validation
+            });
+            // Update the resend functionality
+            resendLink.addEventListener('click', function () {
+                if (!canResend) return;
+
+                // Make AJAX call to resend code
+                fetch('{% url "resend_verification_code" %}', {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value,
+                        'Content-Type': 'application/json',
+                    },
+                })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            // Reset countdown
+                            countdown = 60;
+                            canResend = false;
+                            updateCountdown();
+
+                            // Show success message
+                            const originalText = resendLink.innerHTML;
+                            resendLink.innerHTML = '<i class="fas fa-check me-1"></i> Code Sent!';
+                            resendLink.style.color = 'var(--handzon-green)';
+
+                            setTimeout(() => {
+                                resendLink.innerHTML = originalText;
+                                resendLink.style.color = '';
+                            }, 2000);
+                        } else {
+                            showToast('Failed to resend code: ' + data.error, 'error');
+                        }
+                    });
+            });
+
+            // Countdown timer
+            function updateCountdown() {
+                countdownElement.textContent = countdown;
+
+                if (countdown > 0) {
+                    countdown--;
+                    setTimeout(updateCountdown, 1000);
+                } else {
+                    canResend = true;
+                    resendLink.style.opacity = '1';
+                    countdownElement.textContent = '0';
+                }
+            }
+
+            // Start the countdown on page load
+            updateCountdown();
+        });
+    </script>
+</body>
+
+</html>

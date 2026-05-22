@@ -1,0 +1,436 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Children Section - Services{% endblock %}
+
+{% block body_style %}
+position: relative;
+color: white;
+z-index: 0;
+background-image: url("{% static 'images/little-asian-girl-smiling-portrait.jpg' %}");
+background-repeat: no-repeat;
+background-size: cover;
+background-position: center;
+{% endblock %}
+
+{% block extra_css %}
+.page-title {
+padding: 4rem 0 2rem;
+text-align: center;
+}
+
+.page-title h1 {
+font-weight: 700;
+font-size: 2.5rem;
+}
+
+.page-title p {
+font-size: 1.2rem;
+opacity: 0.9;
+}
+
+.services-grid {
+padding: 3rem 0;
+}
+
+.service-link-card {
+display: flex;
+align-items: center;
+justify-content: center;
+background: rgba(255, 255, 255, 0.1);
+border: 1px solid rgba(255, 255, 255, 0.2);
+backdrop-filter: blur(2px);
+border-radius: 8px;
+padding: 1.5rem;
+text-align: center;
+color: white;
+text-decoration: none;
+transition: background 0.3s, transform 0.3s;
+height: 100%;
+font-weight: 500;
+cursor: pointer;
+}
+
+button.service-link-card {
+background: transparent;
+width: 100%;
+border: none;
+color: inherit;
+font-size: 1rem;
+transition: color 0.3s;
+}
+
+.service-link-card:hover {
+background: rgba(255, 255, 255, 0.2);
+transform: translateY(-5px);
+color: white;
+text-decoration: none;
+}
+
+.service-link-card.consultation-card {
+background-color: #28a745;
+border-color: #28a745;
+}
+
+.service-link-card.consultation-card:hover {
+background-color: #ffff;
+color: #28a745;
+}
+
+.modal-body p {
+font-size: 1rem;
+line-height: 1.6;
+color: black !important;
+text-align: justify;
+}
+{% endblock %}
+
+{% block content %}
+<div class="page-title">
+    <div class="container d-flex flex-column align-items-center">
+        <h1>CHILDREN SECTION</h1>
+        <p><b>These services are dietary and medical managements;</b></p>
+    </div>
+</div>
+
+<div class="container services-grid">
+    <div class="row justify-content-center g-4">
+        <div class="col-lg-3 col-md-4 col-sm-6 mt-3">
+            <button type="button" class="service-link-card" data-bs-toggle="modal"
+                data-bs-target="#pickyEatingModal">Picky Eating Disorder</button>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 mt-3">
+            <button type="button" class="service-link-card" data-bs-toggle="modal"
+                data-bs-target="#lactoseIntoleranceModal">Lactose Intolerance</button>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 mt-3">
+            <button type="button" class="service-link-card" data-bs-toggle="modal"
+                data-bs-target="#colicManagementModal">Colic</button>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 mt-3">
+            <button type="button" class="service-link-card" data-bs-toggle="modal"
+                data-bs-target="#poorWeightGainModal">Poor Weight Gain</button>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 mt-3">
+            <button type="button" class="service-link-card" data-bs-toggle="modal"
+                data-bs-target="#childhoodObesityModal">Childhood Obesity</button>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 mt-3">
+            <button type="button" class="service-link-card" data-bs-toggle="modal"
+                data-bs-target="#malnutritionModal">Malnutrition</button>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 mt-3">
+            <button type="button" class="service-link-card" data-bs-toggle="modal"
+                data-bs-target="#complementaryFeedingModal">Complementary Feeding</button>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 mt-3">
+            <button type="button" class="service-link-card" data-bs-toggle="modal"
+                data-bs-target="#exclusiveBreastfeedingModal">Exclusive Breastfeeding</button>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 mt-4">
+            <a href="/consultation" class="service-link-card consultation-card">Consultation</a>
+        </div>
+    </div>
+</div>
+
+<!-- Picky Eating Disorder Modal -->
+<div class="modal fade" id="pickyEatingModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title text-black">Picky Eating Disorder</h3>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-black">
+                <p class="text-black">
+                    Picky eating disorder in children is a growing concern for parents.
+                    It refers to the refusal to eat certain foods regularly.
+                    Many children with this disorder avoid fruits, vegetables, or proteins.
+                    They often prefer snacks, sweets, or only a few familiar meals.
+                    This behavior can lead to nutritional deficiencies and poor health.
+                    It sometimes begins in toddler years and can persist for long.
+                    Parents may become frustrated or worried about their child's growth<br>
+                    Mealtime becomes stressful when children refuse to try new foods.
+                    Some picky eaters have strong reactions to textures or smells.
+                    In severe cases, they may gag or cry when offered food.
+                    Health experts suggest not forcing children but encouraging small tastes.<br>
+                    Positive reinforcement can help reduce anxiety around trying new meals.
+                    It is important to offer healthy options without pressure or threats.
+                    Routine and family meals can improve a child's eating habits.
+                    If the problem persists, consulting a pediatrician is highly recommended.
+                    With patience and support, most children overcome picky eating eventually.
+
+                </p>
+                <h5>Picky Eating Disorder Regimen:</h5>
+                <h6>Advisable to book appointment with Handzon Healthcare Professional</h6>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Lactose Intolerance Modal -->
+<div class="modal fade" id="lactoseIntoleranceModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title text-black">Lactose Intolerance</h3>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-black">
+                <p class="text-black">
+                    Lactose intolerance in children is a common digestive condition
+                    where the body lacks enough lactase to break down milk sugar
+                    called lactose, found in dairy products like milk, cheese, and yogurt.
+                    This leads to symptoms such as bloating, gas, and stomach pain.<br>
+                    Diarrhea may also occur shortly after consuming dairy-based foods.
+                    It can be temporary or last throughout a child's lifetime.
+                    Some children are born with it, while others develop it over time.
+                    Ethnicity can influence how early or late symptoms may appear.
+                    African, Asian, and Hispanic children are more commonly affected.
+                    Diagnosis involves tracking symptoms and sometimes doing a breath test.<br>
+                    Parents may need to remove dairy from the child's daily meals.
+                    But important nutrients like calcium and vitamin D must be replaced.
+                    Non-dairy milk like almond or soy can be helpful alternatives.<br>
+                    Reading food labels carefully helps avoid hidden lactose ingredients.
+                    With proper diet and awareness, children can live without discomfort.
+                    Support and education help families manage the condition with confidence.
+                </p>
+                <h5>Lactose Intolerance Regimen:</h5>
+                <h6>Advisable to book appointment with Handzon Healthcare Professional</h6>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Colic Modal -->
+<div class="modal fade" id="colicManagementModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title text-black">Colic</h3>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-black">
+                <p class="text-black">
+                    Colic is a common condition that affects many young babies.
+                    Often starting a few weeks after birth and lasting for months.
+                    It is marked by frequent, prolonged bouts of intense crying.
+                    Usually happening in the late afternoon or evening hours.<br>
+
+                    The exact cause of colic remains uncertain to most doctors.
+                    Some believe it's linked to digestion, gas, or food allergies while
+                    others think it may be due to an immature nervous system.
+                    Whatever the cause, it can be distressing for both baby and parent.<br>
+
+                    A colicky baby may clench fists, arch the back, or turn red.
+                    Feeding, burping, and rocking sometimes help to ease the pain.
+                    Parents are advised to remain calm and patient during episodes.
+                    Though colic is frustrating, it usually goes away with time.<br>
+
+                    Doctors may suggest changing feeding routines or special formulas.
+                    Avoiding overstimulation and ensuring enough sleep also helps.
+                    It's important to rule out other causes of excessive crying.
+                    Colic, though challenging, does not cause long-term health problems.
+
+                </p>
+                <h5>Colic Regimen:</h5>
+                <h6>Advisable to book appointment with Handzon Healthcare Professional</h6>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Poor Weight Gain Modal -->
+<div class="modal fade" id="poorWeightGainModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title text-black">Poor Weight Gain in Children</h3>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-black">
+                <p class="text-black">
+                    Poor weight gain in children is a concern many parents face daily.
+                    It can result from inadequate nutrition or frequent illness in early life.
+                    Some children eat well but still fail to grow as expected.
+                    Underlying health issues like infections or allergies may be responsible.
+                    In some cases, emotional stress or neglect may play a part.
+                    Malabsorption disorders prevent the body from using nutrients properly.<br>
+                    Children need a balanced diet rich in proteins, fats, and vitamins.
+                    Skipping meals or picky eating habits can worsen the problem.
+                    Parents should monitor growth charts during routine medical visits.
+                    Early intervention can help identify the root of the issue.
+                    Feeding strategies must be adjusted to meet each child's needs.
+                    Sometimes supplements are prescribed to support healthy development<br>
+                    Doctors may recommend tests to rule out chronic diseases.
+                    A child's environment should be safe, loving, and stress-free.
+                    Physical activity must be balanced with adequate food intake.
+                    Addressing poor weight gain early prevents long-term growth delays.
+                </p>
+                <h5>Poor Weight Gain in Children Regimen:</h5>
+                <h6>Advisable to book appointment with Handzon Healthcare Professional</h6>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Childhood Obesity Modal -->
+<div class="modal fade" id="childhoodObesityModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title text-black">Childhood Obesity</h3>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-black">
+                <p class="text-black">
+                    Childhood obesity is a growing health concern across the world today.
+                    Many children consume high-calorie foods with little nutritional value.
+                    Fast food, sugary snacks, and fizzy drinks contribute to weight gain.
+                    Lack of physical activity makes it even harder to stay fit.
+                    Screen time is replacing outdoor play and active fun with friends.
+                    Parents play a key role in shaping their children's eating habits.<br>
+                    Busy schedules often lead to reliance on processed, unhealthy meals.
+                    Some schools offer limited healthy options in their lunch programs.
+                    Obesity in children can lead to diabetes and heart conditions.
+                    It can also affect a child's confidence and social interaction.
+                    Early education on nutrition helps children make better food choices<br>
+                    Encouraging exercise like sports and walking can improve their health.
+                    Government and communities should support awareness and healthy food policies.
+                    Regular health check-ups help track a child's growth and development.
+                    Teachers and caregivers must promote active lifestyles in and out of school.
+                    Combating childhood obesity requires teamwork from families, schools, and the nation.
+                </p>
+                <h5>Childhood Obesity Regimen:</h5>
+                <h6>Advisable to book appointment with Handzon Healthcare Professional</h6>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Malnutrition Modal -->
+<div class="modal fade" id="malnutritionModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title text-black">Malnutrition</h3>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-black">
+                <p class="text-black">
+                    Childhood malnutrition remains a serious issue in many developing nations.
+                    It occurs when a child lacks essential nutrients for healthy growth.
+                    Poverty is a major cause, limiting access to balanced food.
+                    Poor feeding practices and ignorance worsen the situation in rural areas.
+                    Inadequate breastfeeding can also lead to early signs of malnutrition.<br>
+                    Children who are malnourished often appear thin, weak, or stunted.
+                    Their immune systems become weak, making them prone to infections.
+                    Malnutrition can affect mental development and learning abilities in school.
+                    Severe cases may lead to death if not treated on time.
+                    Government intervention and education are vital in reducing this problem.
+                    Mothers should be taught proper nutrition and child care techniques.<br>
+                    Community health workers must be active in spreading awareness regularly.
+                    Food aid and supplements help but long-term solutions are needed.<br>
+                    Safe water and sanitation also play key roles in prevention.
+                    Early detection and treatment can save a child's precious life.
+                    Every child deserves proper nutrition to grow strong and healthy.
+                </p>
+                <h5>Malnutrition In Children Regimen:</h5>
+                <h6>Advisable to book appointment with Handzon Healthcare Professional</h6>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Complementary Feeding Modal -->
+<div class="modal fade" id="complementaryFeedingModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title text-black">Complementary Feeding</h3>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-black">
+                <p class="text-black">
+                    Complementary feeding begins around six months when breast milk alone is not enough.
+                    It involves gradually introducing soft, nutritious foods to babies' diet.
+                    Timely introduction of solids is crucial for healthy growth and development.<br>
+                    Foods should be rich in energy, protein, vitamins and essential minerals.
+                    Start with mashed fruits, soft vegetables, and well-cooked cereals or grains.
+                    Feeding should be responsive, patient, and guided by the baby's hunger.
+                    Meals must be prepared hygienically to prevent infections and digestive problems.<br>
+                    Consistency and texture should match the child's age and swallowing ability.
+                    Avoid adding sugar, salt or spices to a baby's early meals.
+                    Iron-rich foods are essential to prevent anemia and boost brain function.
+                    Complementary foods should supplement, not replace, breast milk completely.
+                    Feed small amounts frequently and increase portions as the child grows.
+                    Allergens like eggs or peanuts should be introduced carefully and gradually<br>
+                    Family foods can be adapted to meet the child's nutritional needs.
+                    Caregivers must observe reactions to new foods and adjust accordingly.
+                    Proper complementary feeding lays the foundation for lifelong healthy eating habits.
+                </p>
+                <h5>Complementary Feeding Regimen:</h5>
+                <h6>Advisable to book appointment with Handzon Healthcare Professional</h6>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Exclusive Breastfeeding Modal -->
+<div class="modal fade" id="exclusiveBreastfeedingModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title text-black">Exclusive Breastfeeding</h3>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-black">
+                <p class="text-black">
+                    Exclusive breastfeeding means feeding a baby only breast milk for six months.
+                    It gives babies all the nutrients and water they need to grow.
+                    Breast milk contains antibodies that help babies fight off infections early.
+                    It builds a strong bond between mother and baby during feeding time.
+                    No water, juice, or solid food is given during this period.
+                    It lowers the risk of diarrhea, pneumonia, and other infant illnesses<br>
+                    Exclusive breastfeeding helps mothers recover faster after childbirth naturally.
+                    It is free, safe, and always available at the right temperature.
+                    The World Health Organization recommends it for the first six months.
+                    It reduces the risk of obesity and chronic diseases later in life.
+                    Breastfeeding improves the baby's brain development and learning ability over time.
+                    It delays the return of the mother's menstrual cycle naturally.<br>
+                    Mothers need support from family and health workers to continue.
+                    Exclusive breastfeeding reduces household spending on formula and medicine.
+                    It is one of the best investments in a child's future health.
+                    Communities should promote and protect breastfeeding for a healthier next generation.
+                </p>
+                <h5>Exclusive Breastfeeding Regimen:</h5>
+                <h6>Advisable to book appointment with Handzon Healthcare Professional</h6>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

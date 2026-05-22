@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About | Handzon Diet Therapy Consult{% endblock %}
+
+{% block nav_about %}active{% endblock %}
+
+{% block extra_css %}
+.about-section {
+background: rgba(9, 8, 8, 0.2);
+border-radius: 10px;
+padding: 40px 30px;
+margin: 40px auto;
+max-width: 800px;
+box-shadow: 0 2px 8px rgba(39, 161, 41, 0.1);
+}
+
+.about-title {
+color: rgba(13, 238, 144, 0.943);
+font-weight: 900;
+margin-bottom: 20px;
+}
+
+.about-highlight {
+color: rgba(13, 238, 144, 0.943);
+font-weight: 700;
+}
+{% endblock %}
+
+{% block content %}
+<div class="about-section">
+  <h1 class="about-title">About <span class="about-highlight">Handzon Diet Therapy Consult</span></h1>
+  <p>
+    <strong>Handzon Diet Therapy Consult</strong> is dedicated to providing expert nutritional guidance and
+    personalized diet therapy for individuals and families. Our mission is to empower you to achieve optimal health
+    and wellness through evidence-based nutrition, compassionate support, and practical lifestyle solutions.
+  </p>
+  <h4 class="about-highlight">Our Services Include:</h4>
+  <ul class="text-white">
+    <li>Personalized nutrition counseling for adults and children</li>
+    <li>Weight management and healthy eating plans</li>
+    <li>Medical nutrition therapy for chronic conditions</li>
+    <li>BMI calculation and health risk assessment</li>
+    <li>Workshops, seminars, and group sessions</li>
+  </ul>
+  <p>
+    Our team of registered dietitians and nutrition experts are passionate about helping you make sustainable changes
+    for a healthier, happier life. Whether you are seeking support for a specific health concern or simply want to
+    improve your overall well-being, <span class="about-highlight">Handzon</span> is here for you every step of the
+    way.
+  </p>
+  <p>
+    <strong>Contact us</strong> today to schedule a consultation or learn more about our programs!
+  </p>
+</div>
+{% endblock %}

@@ -1,0 +1,230 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    
+}
+
+.goback{
+    padding-left: 30px;
+}
+ /*index page starts*/
+.wrap1{
+    background-image: linear-gradient(to right, rgba(0, 0, 0, 0.692), rgba(0, 0, 0, 0.677)), url("images/dietitian-consultationroom1.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    min-height: 100vh;
+    
+}
+
+.landing-page{
+    margin-top: 50px;
+}
+.container{
+    display: flex;
+    justify-content: space-around;
+    margin-top: 30px;
+    
+}
+.container a{
+    color: rgb(3, 122, 82);
+}
+/*index page ends*/
+
+.login{
+    margin-left: 30px;
+    
+}
+.login a{
+    display: inline-block;
+    color: rgb(49, 119, 68);
+    text-decoration: none;
+    border: 2px solid rgb(35, 133, 35);
+    padding: 5px 10px;
+    animation: blink-opacity 3s infinite;
+     
+}
+@keyframes blink-opacity {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0;
+    }
+  }
+
+.create-account {
+     position: right;
+}
+
+
+
+/*service1 starts*/
+.wrap2{
+    background-image: url(images/happy-senior-couple.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+}
+.lnk a{
+    color: rgba(13, 238, 144, 0.943);
+}
+/*service1 ends*/
+
+/*service2 starts*/
+.wrap3{
+    background-image: url(images/little-asian-girl-smiling-portrait.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    
+}  
+/*service2 ends.  shared same class lnk and homepage as service1*/
+
+/*information1 starts*/
+.wrap4{
+    background-image: url(images/handzon-watermark-bg.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+}
+.para{
+    color: black;
+}
+/*information1 ends.  All information1-5 share same classes*/
+
+.wrap5{
+    background-image: url(images/woman-employee-in-office.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+}
+
+.wrap6{
+    background-image: url(images/dietitian-consultationroom1.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;             
+}
+
+
+/*dashboard page starts*/
+.wrap7{
+    background-image: url(images/dietitian-consultationroom.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+}
+.dash{
+    display: flex;
+    justify-content: space-around;
+    margin-top: 50px;
+  }
+  .dash a{
+    color: rgba(179, 243, 180, 0.943);
+    font-size: large;
+    background-color: rgba(0, 0, 0, 0.2);
+  }
+/*dashboard page ends*/
+
+h1{
+    color: white;
+    padding-top: 30px;
+    /* font-size: 60px; */
+}
+
+h2{
+    padding-left: 20px; 
+      
+}
+
+p{
+    color: white;
+    padding-left: 20px; 
+}
+p a{
+    color: white;
+}
+
+
+ /* consultation page starts */
+/* .pic{
+      
+} */
+
+/* .pic img:hover{
+     opacity: 0.5;
+} */
+.wrp{
+    display: flex;
+    justify-content: space-around;
+}
+.wrp a{
+    color: rgb(134, 240, 134);
+}
+span{
+    color: rgb(206, 137, 139);
+}
+/* consultation page ends */
+
+
+.bmi-wrap{
+    padding-left: 20px; 
+    background-color: rgb(127, 180, 158);
+}
+
+.sign-login{
+    display: flex;
+    justify-content: space-around;
+}
+
+form{
+    /* background-color: aqua; */
+    margin-top: 50px;
+    padding-top: 50px;
+    padding-bottom: 50px;
+    width:50% ;
+    height:50% ;
+    border: solid 1px black;
+}
+
+button{
+    width: 30%;
+}
+button a{
+    color: black;
+}
+button{
+    background-color: rgb(91, 181, 151);
+}
+button:hover{
+    background-color: rgba(69, 154, 119, 0.943);
+}
+
+.homepage a{
+    color: rgb(242, 157, 159);
+}
+
+
+
+label{
+    color: rgb(41, 162, 75);
+    background-color: beige;
+}
+input{
+    background-color:beige ;
+}
+
+.calc{
+   padding-top: 30px; 
+}
+
+#togglePassword {
+    font-size: 18px;
+    color: gray;
+  }
+  #togglePassword:hover {
+    color: black;
+  }
+

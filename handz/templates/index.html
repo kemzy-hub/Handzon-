@@ -1,0 +1,167 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Welcome | Handzon Diet Therapy Consult{% endblock %}
+
+{% block nav_home %}active{% endblock %}
+
+{% block extra_css %}
+.hero {
+    padding: 100px 20px;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    font-weight: 700;
+}
+
+.hero p {
+    font-size: 1.25rem;
+    max-width: 800px;
+    margin: 20px auto;
+    line-height: 1.8;
+    color: var(--light-color);
+}
+
+.section-padding {
+    padding: 80px 0;
+    background-color: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(5px);
+    margin-top: 50px;
+}
+
+.section-title {
+    font-weight: 700;
+    margin-bottom: 40px;
+    color: var(--light-color);
+}
+
+.card-custom {
+    background-color: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--light-color);
+    border-radius: 1rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-custom:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+.card-custom .card-title {
+    color: var(--light-color);
+    font-weight: bold;
+}
+
+.card-custom .card-text {
+    color: var(--text-muted);
+}
+
+.card-custom .btn {
+    background-color: var(--brand-color);
+    border-color: var(--brand-color);
+    color: var(--light-color);
+}
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero text-center">
+    <div class="container">
+        {% if not user.is_authenticated %}
+        <h1 class="fw-bold" style="color: #218838;">Welcome to Handzon Diet Therapy Consult</h1>
+        <p>
+            Empowering you to reach your health goals through personalized nutrition and compassionate guidance.
+            Our team of registered dietitians is here to support you in every step of your wellness journey.
+        </p>
+        {% else %}
+        <h1 class="fw-bold"><span style="color: #218838;">Handzon Diet Therapy Consult</span></h1>
+        <p>
+            Dedicated to helping you live a healthier, happier life through tailored nutrition plans, expert
+            dietary guidance, and ongoing support.
+            Our compassionate team works closely with you to create sustainable habits that nurture your body,
+            mind, and overall well-being.
+
+        </p>
+        {% endif %}
+        {% if not user.is_authenticated %}
+        <a href="/sign_up_page" class="btn btn-brand btn-lg mt-3">Get Started Today</a>
+        {% else %}
+        <a href="/consultation" class="btn btn-brand btn-lg mt-3">Book a Consultation</a>
+        {% endif %}
+    </div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="section-padding">
+    <div class="container">
+        <h2 class="section-title text-center">About Us</h2>
+        <div class="row align-items-center g-4">
+            <div class="col-lg-6">
+                <img src="{% static 'images/ai_corporate_looking_woman.jpg' %}"
+                    class="img-fluid rounded-4 shadow-lg" alt="Woman employee in office">
+            </div>
+            <div class="col-lg-6">
+                <p>
+                    At Handzon Diet Therapy Consult, we believe in a holistic and personalized approach to
+                    health. Our mission is to provide evidence-based, compassionate care that is tailored to
+                    your unique lifestyle and needs. We work with you to create sustainable habits, not just
+                    temporary fixes.
+                </p>
+                <p>
+                    From managing chronic conditions to optimizing athletic performance or simply building a
+                    healthier relationship with food, our team is dedicated to your success. Your wellness is
+                    our priority, and we are committed to helping you nourish a better future.
+                </p>
+                <a href="/about" class="btn btn-brand mt-3">Learn More</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section id="services" class="section-padding">
+    <div class="container">
+        <h2 class="section-title text-center">Our Services</h2>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <div class="card card-custom h-100">
+                    <div class="card-body text-center">
+                        <i class="fas fa-child fa-3x mb-3 text-success"></i>
+                        <h5 class="card-title">Children's Nutrition</h5>
+                        <p class="card-text">Specialized care for growing bodies, promoting healthy eating
+                            habits from an early age.</p>
+                        <a href="/service2" class="btn mt-3">Learn More</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="card card-custom h-100">
+                    <div class="card-body text-center">
+                        <i class="fas fa-user fa-3x mb-3 text-success"></i>
+                        <h5 class="card-title">Adult Health Plans</h5>
+                        <p class="card-text">Personalized diet plans for weight management, chronic disease
+                            prevention, and overall wellness.</p>
+                        <a href="/service1" class="btn mt-3">Learn More</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="card card-custom h-100">
+                    <div class="card-body text-center">
+                        <i class="fas fa-calculator fa-3x mb-3 text-success"></i>
+                        <h5 class="card-title">BMI Calculator</h5>
+                        <p class="card-text">Instantly calculate your Body Mass Index and understand what it
+                            means for your health.</p>
+                        <a href="/bmi" class="btn mt-3">Calculate Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

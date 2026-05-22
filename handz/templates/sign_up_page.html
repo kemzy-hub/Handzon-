@@ -1,0 +1,299 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign-up Page</title>
+
+    <link rel="stylesheet" href="{% static 'bootstrap-5.3.3-dist/bootstrap-5.3.3-dist/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'fontawesome-free-7.1.0-web/css/all.min.css' %}">
+    {% comment %}
+    <link rel="stylesheet" href="{% static 'style.css' %}"> {% endcomment %}
+
+    <style>
+        body {
+            /* Background image from your request */
+            background-image: linear-gradient(to right, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+            url("{% static 'images/dietitian-consultationroom1.jpg' %}");
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            min-height: 100vh;
+
+            /* Layout and font styling */
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .signup-card {
+            /* Transparent card container with glass-like effect */
+            background-color: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            border: none;
+            color: white;
+            /* Default text color for the card */
+        }
+
+        /* Style for all labels and links inside the card */
+        .signup-card .card-title,
+        .signup-card p,
+        .signup-card a,
+        .signup-card label {
+            color: white;
+        }
+
+        .signup-card a.text-success {
+            color: #28a745 !important;
+        }
+
+        /* Styling for the floating label */
+        .form-floating>.form-control {
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            color: white;
+        }
+
+        .form-floating>.form-control:focus~label,
+        .form-floating>.form-control:not(:placeholder-shown)~label,
+        .form-floating>.form-select~label {
+            color: #28a745;
+        }
+
+        /* Styling for input focus state */
+        .form-control:focus {
+            background-color: rgba(255, 255, 255, 0.2);
+            border-color: #28a745;
+            box-shadow: 0 0 0 0.25rem rgba(40, 167, 69, 0.25);
+        }
+
+        /* Styling for select element */
+        .form-select {
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            color: white;
+        }
+
+        .form-select option {
+            background-color: rgba(0, 0, 0, 0.8);
+            color: white;
+        }
+
+        .btn-brand {
+            background-color: #28a745;
+            border-color: #28a745;
+            color: white;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .btn-brand:hover {
+            background-color: #218838;
+            border-color: #1e7e34;
+        }
+
+        .home {
+            position: absolute;
+            top: 20px;
+            left: 30px;
+        }
+
+        /* Password toggle icon styling */
+        .password-toggle-icon,
+        .cpassword-toggle-icon {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            z-index: 2;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+
+<body>
+    {% include 'loader.html' %}
+
+    <div class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-6 col-md-8">
+                <div class="card signup-card p-4">
+                    <div class="card-body">
+                        <div class="text-center mb-4">
+                            <h2 class="card-title fw-bold text-dark">Create an Account</h2>
+                            <p class="text-muted">Join us to start your wellness journey.</p>
+                        </div>
+
+                        {% if messages %}
+                        <script>
+                            document.addEventListener('DOMContentLoaded', function () {
+                                {% for message in messages %}
+                                showToast("{{ message|escapejs }}", "{{ message.tags }}");
+                                {% endfor %}
+                            });
+                        </script>
+                        {% endif %}
+
+
+                        <form action="" method="post" class="needs-validation" novalidate>
+                            {% csrf_token %}
+
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="form-floating position-relative">
+                                        <input type="text" id="firstname" name="firstname" class="form-control"
+                                            placeholder="First Name" required>
+                                        <label for="firstname">First Name</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating position-relative">
+                                        <input type="text" id="lastname" name="lastname" class="form-control"
+                                            placeholder="Last Name" required>
+                                        <label for="lastname">Last Name</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating position-relative">
+                                        <input type="email" id="email" name="get_email" class="form-control"
+                                            placeholder="Email Address" required>
+                                        <label for="email">Email Address</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating position-relative">
+                                        <input type="tel" id="phone" name="phone" class="form-control"
+                                            placeholder="Phone Number" required>
+                                        <label for="phone">Phone Number</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating position-relative">
+                                        <input type="text" id="username" name="username" class="form-control"
+                                            placeholder="Username" required>
+                                        <label for="username">Username</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating position-relative">
+                                        <input type="date" id="dob" name="dob" class="form-control"
+                                            placeholder="Date of Birth" required>
+                                        <label for="dob">Date of Birth</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-floating position-relative">
+                                        <select class="form-select" id="gender" name="gender" required>
+                                            <option value="" selected disabled>Select Gender</option>
+                                            <option value="Male">Male</option>
+                                            <option value="Female">Female</option>
+                                            <option value="Other">Other</option>
+                                        </select>
+                                        <label for="gender">Gender</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-floating position-relative">
+                                        <input type="number" min="20" max="300" step="1" id="weight" name="weight"
+                                            class="form-control" placeholder="Current Weight (kg)" required>
+                                        <label for="weight">Weight (kg)</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-floating position-relative">
+                                        <input type="number" min="50" max="300" step="1" id="height" name="height"
+                                            class="form-control" placeholder="Height (cm)" required>
+                                        <label for="height">Height (cm)</label>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-floating position-relative">
+                                        <input type="text" id="address" name="address" class="form-control"
+                                            placeholder="Address" required>
+                                        <label for="address">Address</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating position-relative">
+                                        <input type="password" id="password" name="password" class="form-control"
+                                            placeholder="Password" required>
+                                        <label for="password">Password</label>
+                                        <button type="button" class="btn password-toggle-icon"><i
+                                                class="fas fa-eye"></i></button>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating position-relative">
+                                        <input type="password" id="confirm_password" name="confirm_password"
+                                            class="form-control" placeholder="Confirm Password" required>
+                                        <label for="confirm_password">Confirm Password</label>
+                                        <button type="button" class="btn cpassword-toggle-icon"><i
+                                                class="fas fa-eye "></i></button>
+                                    </div>
+                                    <div id="password-error" class="form-text"
+                                        style="display: none; color: #ffc107 !important; font-weight: bold;">Passwords
+                                        do not match.</div>
+                                </div>
+                            </div>
+
+                            <div class="d-grid mt-4">
+                                <button type="submit" class="btn btn-brand btn-lg" id="signup">Sign Up</button>
+                            </div>
+                        </form>
+
+                        <p class="text-center text-muted mt-3 mb-0">
+                            Already have an account? <a href="/login"
+                                class="text-success fw-bold text-decoration-none">Log in here</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{% static 'bootstrap-5.3.3-dist/bootstrap-5.3.3-dist/js/bootstrap.bundle.js' %}"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="{% static 'fontawesome-free-7.1.0-web/js/all.min.js' %}"></script>
+    <script src="{% static 'script.js' %}"></script>
+
+
+    <script>
+        // Password visibility toggle
+        const passwordToggle = document.querySelector('.password-toggle-icon');
+        const confirmPasswordToggle = document.querySelector('.cpassword-toggle-icon');
+        const passwordInput = document.getElementById('password');
+        const confirmPasswordInput = document.getElementById('confirm_password');
+
+        passwordToggle.addEventListener('click', function () {
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                passwordToggle.innerHTML = '<i class="fas fa-eye-slash"></i>';
+            } else {
+                passwordInput.type = 'password';
+                passwordToggle.innerHTML = '<i class="fas fa-eye"></i>';
+            }
+        });
+
+        confirmPasswordToggle.addEventListener('click', function () {
+            if (confirmPasswordInput.type === 'password') {
+                confirmPasswordInput.type = 'text';
+                confirmPasswordToggle.innerHTML = '<i class="fas fa-eye-slash"></i>';
+            } else {
+                confirmPasswordInput.type = 'password';
+                confirmPasswordToggle.innerHTML = '<i class="fas fa-eye"></i>';
+            }
+        });
+
+    </script>
+
+
+</body>
+
+</html>

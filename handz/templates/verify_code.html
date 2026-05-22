@@ -1,0 +1,158 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Your Email - Handzon Healthcare</title>
+    <link rel="stylesheet" href="{% static 'bootstrap-5.3.3-dist/bootstrap-5.3.3-dist/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --handzon-green: #28a745;
+            --handzon-green-dark: #218838;
+            --handzon-green-light: #d4edda;
+            --bs-body-bg: #f8f9fa;
+        }
+
+        body {
+            background-color: var(--bs-body-bg);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .auth-card {
+            border: none;
+            border-radius: 1rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            width: 100%;
+            max-width: 450px;
+            background: white;
+        }
+
+        .auth-header {
+            background: linear-gradient(135deg, var(--handzon-green), var(--handzon-green-dark));
+            padding: 30px;
+            text-align: center;
+            color: white;
+        }
+
+        .auth-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            background: rgba(255, 255, 255, 0.2);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-body {
+            padding: 40px 30px;
+        }
+
+        .btn-primary {
+            background-color: var(--handzon-green);
+            border-color: var(--handzon-green);
+            padding: 12px;
+            font-weight: 600;
+            border-radius: 8px;
+            width: 100%;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--handzon-green-dark);
+            border-color: var(--handzon-green-dark);
+            transform: translateY(-2px);
+        }
+
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1050;
+        }
+
+        .form-control-lg {
+            text-align: center;
+            letter-spacing: 5px;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+    </style>
+</head>
+
+<body>
+    {% include 'loader.html' %}
+
+    <div class="auth-card fade-in">
+        <div class="auth-header">
+            <div class="auth-icon">
+                <i class="fas fa-envelope-open-text"></i>
+            </div>
+            <h3>Verify Email</h3>
+            <p class="mb-0 opacity-75">Enter the code sent to your inbox</p>
+        </div>
+
+        <div class="card-body">
+            <form method="post">
+                {% csrf_token %}
+
+                <div class="mb-4">
+                    <label for="code"
+                        class="form-label text-muted small text-uppercase fw-bold text-center w-100">Verification
+                        Code</label>
+                    <input type="text" class="form-control form-control-lg" id="code" name="code" placeholder="------"
+                        maxlength="6" required autocomplete="off">
+                </div>
+
+                <button type="submit" class="btn btn-primary mb-3">
+                    Verify Account <i class="fas fa-arrow-right ms-2"></i>
+                </button>
+            </form>
+
+            <div class="text-center mt-4">
+                <small class="text-muted">Didn't receive code? <a href="#"
+                        class="text-success text-decoration-none fw-bold">Resend Code</a></small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast container for messages -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="{% static 'bootstrap-5.3.3-dist/bootstrap-5.3.3-dist/js/bootstrap.bundle.js' %}"></script>
+    <script>
+        // Simple toast logic if needed, or Django messages handled by backend redirect/reload
+        {% if messages %}
+        document.addEventListener('DOMContentLoaded', function () {
+            const container = document.getElementById('toastContainer');
+            {% for message in messages %}
+            const toast = document.createElement('div');
+            toast.className = `toast align-items-center text-white bg-{{ message.tags|yesno:"success,danger" }} border-0 show`;
+            toast.setAttribute('role', 'alert');
+            toast.innerHTML = `
+                    <div class="d-flex">
+                        <div class="toast-body">
+                            {{ message|escapejs }}
+                        </div>
+                        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                    </div>
+                `;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 5000);
+            {% endfor %}
+        });
+        {% endif %}
+    </script>
+</body>
+
+</html>

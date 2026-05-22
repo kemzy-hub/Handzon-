@@ -1,0 +1,170 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}BMI Calculator{% endblock %}
+
+{% block body_style %}
+background-color: #f4f7f6;
+color: #333;
+{% endblock %}
+
+{% block extra_css %}
+.page-header {
+background-color: #28a745;
+color: white;
+padding: 2rem 1rem;
+margin-bottom: 2rem;
+text-align: center;
+}
+
+.calculator-card {
+box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+border: none;
+border-radius: .5rem;
+}
+
+.form-control {
+height: calc(2.25rem + 10px);
+font-size: 1.1rem;
+}
+
+#bmiResult {
+font-size: 1.2rem;
+font-weight: 500;
+margin-top: 1.5rem;
+display: none;
+}
+
+.bmi-chart .list-group-item {
+border-left: 0;
+border-right: 0;
+}
+
+.bmi-chart .list-group-item:first-child {
+border-top-left-radius: .5rem;
+border-top-right-radius: .5rem;
+border-top: 0;
+}
+
+.bmi-chart .list-group-item:last-child {
+border-bottom-left-radius: .5rem;
+border-bottom-right-radius: .5rem;
+border-bottom: 0;
+}
+
+.footer-nav {
+text-align: center;
+padding: 2rem 0;
+}
+
+.footer-nav a {
+margin: 0 15px;
+color: #28a745;
+font-weight: 500;
+}
+
+.row {
+width: 100% !important;
+}
+
+.row .calculator-card form {
+border: none !important;
+background-color: #fff;
+width: 100%;
+}
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <h1>BMI Calculator</h1>
+        <p class="lead">Check your Body Mass Index to understand your health status.</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row">
+        <!-- BMI Calculator -->
+        <div class="col-lg-6 mb-4">
+            <div class="card calculator-card">
+                <div class=" p-4">
+                    <h3 class="card-title text-center text-success mb-4">Calculate Your BMI</h3>
+                    <form id="bmiForm p-3">
+                        <div class="form-group mb-3 px-3">
+                            <label for="weight">Weight (kg)</label>
+                            <input type="number" class="form-control" id="weight" placeholder="e.g., 70" required>
+                        </div>
+                        <div class="form-group mb-4 px-3">
+                            <label for="height">Height (m)</label>
+                            <input type="number" step="0.01" class="form-control" id="height" placeholder="e.g., 1.75"
+                                required>
+                        </div>
+                        <div class="px-3">
+                            <button type="button" id="calculateBtn"
+                                class="btn btn-success btn-block w-100">Calculate</button>
+                        </div>
+                    </form>
+                    <div id="bmiResult" class="alert alert-info text-center"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BMI Chart -->
+        <div class="col-lg-6">
+            <div class="card calculator-card">
+                <div class="card-body p-4">
+                    <h3 class="card-title text-center text-success mb-4">BMI Categories</h3>
+                    <ul class="list-group list-group-flush bmi-chart">
+                        <li class="list-group-item d-flex justify-content-between align-items-center">Underweight
+                            <span class="badge bg-primary rounded-pill text-light">&lt; 18.5</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">Normal weight
+                            <span class="badge bg-success rounded-pill text-light">18.5–24.9</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">Overweight
+                            <span class="badge bg-warning text-dark rounded-pill">25–29.9</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">Obesity <span
+                                class="badge bg-danger rounded-pill text-light">≥ 30.0</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="footer-nav">
+    <a href="/index">HOME</a>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    $(document).ready(function () {
+        $('#calculateBtn').on('click', function () {
+            const weight = parseFloat($('#weight').val());
+            const height = parseFloat($('#height').val());
+            const resultDiv = $('#bmiResult');
+
+            if (isNaN(weight) || isNaN(height) || weight <= 0 || height <= 0) {
+                resultDiv.text("Please enter valid weight and height.").removeClass('alert-info alert-success').addClass('alert-danger').show();
+                return;
+            }
+
+            const bmi = weight / (height * height);
+            const category = getBmiCategory(bmi);
+
+            resultDiv.html(`Your BMI is: <strong>${bmi.toFixed(2)}</strong> (${category})`)
+                .removeClass('alert-danger').addClass('alert-info').show();
+        });
+
+        function getBmiCategory(bmi) {
+            if (bmi < 18.5) return "Underweight";
+            if (bmi < 25) return "Normal";
+            if (bmi < 30) return "Overweight";
+            return "Obese";
+        }
+    });
+</script>
+{% endblock %}

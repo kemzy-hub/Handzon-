@@ -1,0 +1,411 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard</title>
+
+    <link rel="stylesheet" href="{% static 'style.css'%}">
+    <link rel="icon" href="{% static 'images/'%}">
+    <link rel="stylesheet" href="{% static 'bootstrap-5.3.3-dist/bootstrap-5.3.3-dist/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'fontawesome-free-7.1.0-web/css/all.min.css' %}">
+    <style>
+        body {
+            background-color: #f4f7f6;
+        }
+
+        .row {
+            width: 100% !important;
+            margin: 0 auto;
+        }
+
+        .profile-card .card-img-top {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin: 2rem auto 1rem;
+            border: 5px solid #28a745;
+        }
+
+        .profile-details .list-group-item {
+            border: none;
+            padding: .75rem 0;
+        }
+
+        .profile-details .list-group-item strong {
+            color: #28a745;
+        }
+
+        .page-header {
+            background-color: #28a745;
+            color: white;
+            padding: 2rem 1rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .card {
+            border: none;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .modal-header {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .modal-header .close {
+            color: white;
+            opacity: .9;
+        }
+
+        form {
+            border: none !important;
+            width: 100%;
+        }
+
+        /* Notification Button Styles */
+        .notification-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #28a745, #20c997);
+            border: none;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .notification-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .notification-btn .badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #dc3545;
+            border: 2px solid white;
+        }
+
+        .notification-btn.pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(40, 167, 69, 0.7);
+            }
+
+            70% {
+                box-shadow: 0 0 0 10px rgba(40, 167, 69, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(40, 167, 69, 0);
+            }
+        }
+
+        /* Notification Modal Styles */
+        .notification-card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            margin-bottom: 1rem;
+            transition: transform 0.2s ease;
+        }
+
+        .notification-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .notification-card.unread {
+            border-left: 4px solid #28a745;
+            background-color: #f8fff9;
+        }
+
+        .notification-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+        }
+    </style>
+</head>
+
+<body>
+    {% include 'loader.html' %}
+
+    <div class="page-header">
+        <div class="container d-flex flex-column align-items-center">
+            <div class="w-100 d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="mb-0">Welcome to Your Dashboard, {{ user.first_name|default:user.username }}!</h1>
+                    <p class="lead mb-0">View and manage your profile information.</p>
+                </div>
+                <div>
+                    <button class="notification-btn {% if unread_notifications > 0 %}pulse{% endif %}"
+                        id="notificationToggle" data-bs-toggle="modal" data-bs-target="#notificationModal"
+                        aria-label="Notifications">
+                        <i class="fas fa-bell"></i>
+                        {% if unread_notifications > 0 %}
+                        <span class="badge rounded-pill">{{ unread_notifications }}</span>
+                        {% endif %}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% csrf_token %}
+
+    <div class="container">
+        {% if messages %}
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                {% for message in messages %}
+                showToast("{{ message|escapejs }}", "{{ message.tags }}");
+                {% endfor %}
+            });
+        </script>
+        {% endif %}
+
+        <div class="row">
+            <!-- Profile Sidebar -->
+            <div class="col-lg-4 mb-4">
+                <div class="card profile-card text-center">
+                    <div class="card-body">
+                        {% if user_info.profile_pic %}
+                        <img src="{{ user_info.profile_pic.url }}" class="card-img-top" alt="Profile Picture">
+                        {% else %}
+                        <img src="{% static 'images/unknown.jpg' %}" class="card-img-top" alt="Default Profile Picture">
+                        {% endif %}
+                        <h4 class="card-title mt-2">{{ user.first_name }} {{ user.last_name }}</h4>
+                        <p class="text-muted">{{ user.email }}</p>
+                        <button class="btn btn-success w-100" data-bs-toggle="modal" data-bs-target="#editProfileModal">
+                            <i class="fa fa-pencil"></i> Edit Profile
+                        </button>
+                        <a href="/index" class="btn btn-outline-success mt-2 w-100">Back to Home</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Details -->
+            <div class="col-lg-8">
+                <div class="card">
+                    <div class="card-body profile-details">
+                        <h4 class="card-title text-success">Profile Details</h4>
+                        <hr>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item"><strong>Full Name:</strong> {{ user.first_name }} {{ user.last_name }}</li>
+                            <li class="list-group-item"><strong>Username:</strong> {{ user.username }}</li>
+                            <li class="list-group-item"><strong>Email:</strong> {{ user.email }}</li>
+                            <li class="list-group-item"><strong>Phone:</strong> {{ user_info.phone|default:'Not provided' }}</li>
+                            <li class="list-group-item"><strong>Date of Birth:</strong> {{ user_info.dob|date:"F d, Y"|default:'Not provided' }}</li>
+                            <li class="list-group-item"><strong>Gender:</strong> {{ user_info.gender|default:'Not provided' }}</li>
+                            <li class="list-group-item"><strong>Weight:</strong> {% if user_info.weight %}{{ user_info.weight }} kg{% else %}Not provided{% endif %}</li>
+                            <li class="list-group-item"><strong>Height:</strong> {% if user_info.height %}{{ user_info.height }} cm{% else %}Not provided{% endif %}</li>
+                            <li class="list-group-item"><strong>Address:</strong> {{ user_info.address|default:'Not provided' }}</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div class="modal fade" id="editProfileModal" tabindex="-1" aria-labelledby="editProfileModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg rounded-4">
+                <div class="modal-header bg-success text-white border-bottom-0 rounded-top-4">
+                    <h5 class="modal-title d-flex align-items-center" id="editProfileModalLabel">
+                        <i class="fas fa-user-edit me-2"></i> Edit Your Profile
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form action="{% url 'dashboard' %}" method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+
+                        <div class="mb-4">
+                            <h6 class="text-success fw-bold">Personal Information</h6>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="id_firstname" class="form-label">First Name</label>
+                                    <input type="text" class="form-control" id="id_firstname" name="firstname"
+                                        value="{{ user.first_name }}">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="id_lastname" class="form-label">Last Name</label>
+                                    <input type="text" class="form-control" id="id_lastname" name="lastname"
+                                        value="{{ user.last_name }}">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="id_phone" class="form-label">Phone Number</label>
+                                    <input type="tel" class="form-control" id="id_phone" name="phone"
+                                        value="{{ user_info.phone|default:'' }}">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="id_dob" class="form-label">Date of Birth</label>
+                                    <input type="date" class="form-control" id="id_dob" name="dob"
+                                        value="{{ user_info.dob|date:'Y-m-d' }}">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <h6 class="text-success fw-bold">Physical Details</h6>
+                            <div class="row g-3">
+                                <div class="col-md-4">
+                                    <label for="id_gender" class="form-label">Gender</label>
+                                    <select class="form-select" id="id_gender" name="gender">
+                                        <option value="Male" {% if user_info.gender == "Male" %}selected{% endif %}>Male</option>
+                                        <option value="Female" {% if user_info.gender == "Female" %}selected{% endif %}>Female</option>
+                                        <option value="Other" {% if user_info.gender == "Other" %}selected{% endif %}>Other</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="id_weight" class="form-label">Weight (kg)</label>
+                                    <input type="number" step="any" class="form-control" id="id_weight" name="weight"
+                                        value="{{ user_info.weight|default:'' }}">
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="id_height" class="form-label">Height (cm)</label>
+                                    <input type="number" step="any" class="form-control" id="id_height" name="height"
+                                        value="{{ user_info.height|default:'' }}">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-8">
+                                <label for="id_address" class="form-label">Address</label>
+                                <textarea class="form-control" id="id_address" name="address"
+                                    rows="3">{{ user_info.address|default:'' }}</textarea>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="id_profile_pic" class="form-label">Profile Picture</label>
+                                <input type="file" class="form-control" id="id_profile_pic" name="profile_pic">
+                                {% if user_info.profile_pic %}
+                                <div class="mt-2 text-center">
+                                    <img src="{{ user_info.profile_pic.url }}" class="img-thumbnail rounded-circle"
+                                        style="width: 80px; height: 80px; object-fit: cover;" alt="Profile Picture">
+                                    <!-- Delete Profile Pic Button triggers modal -->
+                                    <button type="button" class="btn btn-danger btn-sm mt-2 w-50" data-bs-toggle="modal"
+                                        data-bs-target="#deleteProfilePicModal">Delete Profile Picture</button>
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <div class="modal-footer px-0 pb-0 pt-3 border-top-0">
+                            <button type="button" class="btn btn-outline-secondary"
+                                data-bs-dismiss="modal">Close</button>
+                            <button type="submit" class="btn btn-success">Save changes</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Profile Pic Modal (always present, not inside conditional) -->
+    <div class="modal fade" id="deleteProfilePicModal" tabindex="-1" aria-labelledby="deleteProfilePicModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="deleteProfilePicModalLabel">Delete Profile Picture</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    Are you sure you want to delete your profile picture?
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">No</button>
+                    <form method="post" action="{% url 'dashboard' %}" style="display:inline;">
+                        {% csrf_token %}
+                        <input type="hidden" name="delete_profile_pic" value="1">
+                        <button type="submit" class="btn btn-danger">Yes, Delete</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Modal -->
+    <div class="modal fade" id="notificationModal" tabindex="-1" aria-labelledby="notificationModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg rounded-4">
+                <div class="modal-header bg-success text-white border-bottom-0 rounded-top-4">
+                    <h5 class="modal-title d-flex align-items-center" id="notificationModalLabel">
+                        <i class="fas fa-bell me-2"></i> My Notifications
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    {% if notifications %}
+                    {% for notification in notifications %}
+                    <div class="notification-card card p-3 {% if not notification.is_read %}unread{% endif %}">
+                        <div class="d-flex align-items-start">
+                            <div class="notification-icon">
+                                <i class="fas fa-bell"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                {% if notification.subject %}
+                                <h6 class="mb-2 text-success fw-bold">{{ notification.subject }}</h6>
+                                {% endif %}
+                                <p class="mb-2 text-dark">{{ notification.message }}</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <small class="text-muted">{{ notification.created_at|date:"M d, Y H:i" }}</small>
+                                    <div>
+                                        {% if not notification.is_read %}
+                                        <span class="badge bg-danger me-2">New</span>
+                                        {% endif %}
+                                        <button type="button" class="btn w-auto btn-outline-success mark-as-read-btn"
+                                            style="text-wrap: nowrap;" data-notification-id="{{ notification.id }}">
+                                            <i class="fas fa-check"></i> Mark as Read
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                    {% else %}
+                    <div class="text-center py-4">
+                        <i class="fas fa-bell-slash fa-3x text-muted mb-3"></i>
+                        <p class="text-muted">No notifications yet.</p>
+                    </div>
+                    {% endif %}
+                </div>
+                <div class="modal-footer border-top-0">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="{% static 'bootstrap-5.3.3-dist/bootstrap-5.3.3-dist/js/bootstrap.bundle.js' %}"></script>
+    <script src="{% static 'fontawesome-free-7.1.0-web/js/all.min.js' %}"></script>
+    <script src="{% static 'script.js' %}"></script>
+</body>
+
+</html>

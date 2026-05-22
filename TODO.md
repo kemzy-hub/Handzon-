@@ -1,0 +1,2 @@
+- [x] Add "Mark as Read" button to each notification in the modal in dashboard.html
+- [x] Implement JavaScript in script.js to remove the notification card when button is clicked

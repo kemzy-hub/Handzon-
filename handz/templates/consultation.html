@@ -1,0 +1,566 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book a Consultation - Handzon</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link rel="stylesheet" href="{% static 'bootstrap-5.3.3-dist/bootstrap-5.3.3-dist/css/bootstrap.min.css' %}">
+  <link rel="stylesheet" href="{% static 'fontawesome-free-7.1.0-web/css/all.min.css' %}">
+
+  <!-- Custom Styles -->
+  <style>
+    :root {
+      --handzon-green: #28a745;
+      --handzon-green-dark: #218838;
+      --handzon-green-light: #d4edda;
+      --light-bg: #f8f9fa;
+    }
+
+    body {
+      background-color: var(--light-bg);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #333;
+    }
+
+    /* Header Section */
+    .page-header {
+      background: linear-gradient(135deg, var(--handzon-green), var(--handzon-green-dark));
+      color: white;
+      padding: 5rem 0;
+      margin-bottom: 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+      opacity: 0.3;
+    }
+
+    .page-header h1 {
+      font-weight: 800;
+      font-size: 3.5rem;
+      margin-bottom: 1.5rem;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .page-header p {
+      font-size: 1.3rem;
+      max-width: 800px;
+      margin: 0 auto;
+      opacity: 0.95;
+      line-height: 1.6;
+    }
+
+    /* Professionals Container - Flex Layout */
+    .professionals-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2.5rem;
+      margin-bottom: 3rem;
+    }
+
+    /* Professional Cards */
+    .professional-card {
+      flex: 1 1 400px;
+      max-width: 500px;
+      min-width: 350px;
+      border: none;
+      border-radius: 1.5rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+      overflow: hidden;
+      background: white;
+    }
+
+    .professional-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .card-img-container {
+      position: relative;
+      height: 200px;
+
+      background: linear-gradient(135deg, var(--handzon-green), var(--handzon-green-dark));
+    }
+
+    .professional-img {
+      width: 150px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 5px solid white;
+      position: absolute;
+      bottom: -75px;
+      left: 50%;
+      transform: translateX(-50%);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .card-body {
+      padding: 5rem 2rem 2rem;
+      text-align: center;
+    }
+
+    .professional-name {
+      color: var(--handzon-green);
+      font-weight: 700;
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .professional-title {
+      color: #6c757d;
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+    }
+
+    .professional-bio {
+      color: #555;
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+
+    .professional-contact {
+      background-color: var(--handzon-green-light);
+      border-radius: 0.75rem;
+      padding: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .contact-item i {
+      color: var(--handzon-green);
+      margin-right: 0.75rem;
+      width: 20px;
+    }
+
+    .btn-book {
+      background-color: var(--handzon-green);
+      border-color: var(--handzon-green);
+      color: white;
+      border-radius: 0.75rem;
+      padding: 0.75rem 2rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .btn-book:hover {
+      background-color: var(--handzon-green-dark);
+      border-color: var(--handzon-green-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+    }
+
+    /* Footer Navigation */
+    .footer-nav {
+      background-color: white;
+      padding: 2.5rem 0;
+      margin-top: 3rem;
+      border-top: 1px solid #e9ecef;
+    }
+
+    .nav-links-container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .nav-link-custom {
+      color: var(--handzon-green);
+      font-weight: 600;
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.5rem;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .nav-link-custom:hover {
+      background-color: var(--handzon-green-light);
+      color: var(--handzon-green-dark);
+      transform: translateY(-2px);
+    }
+
+    .nav-link-custom i {
+      margin-right: 0.5rem;
+    }
+
+    /* Modal Styles */
+    .modal-content {
+      border: none;
+      border-radius: 1.5rem;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+    }
+
+    .modal-header {
+      background: linear-gradient(135deg, var(--handzon-green), var(--handzon-green-dark));
+      color: white;
+      border-bottom: none;
+      padding: 1.5rem 2rem;
+    }
+
+    .modal-title {
+      font-weight: 700;
+      font-size: 1.5rem;
+    }
+
+    .btn-close {
+      filter: invert(1);
+      opacity: 0.8;
+    }
+
+    .btn-close:hover {
+      opacity: 1;
+    }
+
+    .modal-body {
+      padding: 2rem;
+    }
+
+    .consultation-hours {
+      background-color: var(--handzon-green-light);
+      border-radius: 0.75rem;
+      padding: 1rem;
+      margin-bottom: 1.5rem;
+      text-align: center;
+      color: var(--handzon-green-dark);
+      font-weight: 600;
+    }
+
+    .consultation-hours i {
+      margin-right: 0.5rem;
+    }
+
+    .form-label {
+      font-weight: 600;
+      color: #495057;
+      margin-bottom: 0.5rem;
+    }
+
+    .form-control,
+    .form-select {
+      border-radius: 0.75rem;
+      padding: 0.75rem 1rem;
+      border: 2px solid #e9ecef;
+      transition: all 0.3s ease;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+      border-color: var(--handzon-green);
+      box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.25);
+    }
+
+    .modal-footer {
+      border-top: 1px solid #e9ecef;
+      padding: 1.5rem 2rem;
+    }
+
+    .btn-secondary {
+      border-radius: 0.75rem;
+      padding: 0.75rem 1.5rem;
+      font-weight: 500;
+    }
+
+    .btn-success {
+      background-color: var(--handzon-green);
+      border-color: var(--handzon-green);
+      border-radius: 0.75rem;
+      padding: 0.75rem 1.5rem;
+      font-weight: 600;
+    }
+
+    .btn-success:hover {
+      background-color: var(--handzon-green-dark);
+      border-color: var(--handzon-green-dark);
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 768px) {
+      .page-header {
+        padding: 3rem 0;
+      }
+
+      .page-header h1 {
+        font-size: 2.5rem;
+      }
+
+      .page-header p {
+        font-size: 1.1rem;
+      }
+
+      .professional-card {
+        flex: 1 1 100%;
+        min-width: 300px;
+      }
+
+      .card-body {
+        padding: 5rem 1rem 1.5rem;
+      }
+
+      .nav-links-container {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .nav-link-custom {
+        width: 100%;
+        text-align: center;
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .professional-card {
+        min-width: 280px;
+      }
+
+      .professionals-container {
+        gap: 2rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+    {% include 'loader.html' %}
+
+  <!-- Header Section -->
+  <div class="page-header py-5 bg-light">
+    <div class="container text-center">
+      <h1>Book a Consultation</h1>
+      <p class="lead">
+        We want to warmly assure all our patients that they will receive the attention they deserve from our dedicated
+        professionals. Every case will be treated with genuine care, respect, and professionalism.
+      </p>
+      <p class="mt-3 fw-bold">Thank you for trusting us with your health.</p>
+    </div>
+    </div>
+
+    <!-- Professionals Section -->
+    <div class="container my-5">
+      <div class="professionals-container justify-content-start">
+        {% for p in practitioners %}
+        <div class="professional-card">
+          <div class="card-img-container">
+            {% if p.userinfo.profile_pic %}
+            <img src="{{ p.userinfo.profile_pic.url }}" class="professional-img"
+              alt="{{ p.get_full_name|default:p.userinfo.username }}">
+            {% else %}
+            <img src="{% static 'images/avatar.jpg' %}" class="professional-img"
+              alt="{{ p.get_full_name|default:p.userinfo.username }}">
+            {% endif %}
+          </div>
+
+          <div class="card-body">
+            <h3 class="professional-name mb-1">
+              {{ p.get_full_name|default:p.userinfo.username }}
+            </h3>
+
+            <p class="professional-title text-muted mb-2">
+              {% if p.userinfo.role == 'super_admin' %}
+              Handzon Administrator
+              {% elif p.userinfo.role == 'health_practitioner' %}
+              {{ p.userinfo.get_specialty_display|default:p.userinfo.specialty|capfirst }}
+              {% else %}
+              Practitioner
+              {% endif %}
+            </p>
+
+            <div class="professional-contact mb-2">
+              <div class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <span> {{ p.email|default:p.userinfo.email|default:"no-email@example.com" }}</span>
+              </div>
+              <div class="contact-item">
+                <i class="fas fa-phone-alt"></i>
+                <span> {{ p.userinfo.phone|default:"—" }}</span>
+              </div>
+            </div>
+
+            <p class="professional-bio small text-secondary mb-3">
+              {% if p.userinfo.role == 'super_admin' %}
+              You are welcome to Handzon. Please proceed to book your appointment here. Our team will ensure you receive
+              the best possible care.
+              {% else %}
+              {{ p.userinfo.specialty|default:"Health Practitioner" }} — Experienced and committed to quality patient
+              care.
+              {% endif %}
+            </p>
+
+            <!-- Booking button includes practitioner's ID -->
+            <button type="button" class="btn btn-book btn-success" data-bs-toggle="modal"
+              data-bs-target="#appointmentModal" data-professional-id="{{ p.pk }}"
+              data-professional-name="{{ p.get_full_name|default:p.userinfo.username }}">
+              <i class="fas fa-calendar-check me-2"></i> Book Appointment
+            </button>
+          </div>
+        </div>
+        {% empty %}
+        <p>No practitioners found at the moment.</p>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Appointment Modal -->
+    <div class="modal fade" id="appointmentModal" tabindex="-1" aria-labelledby="appointmentModalLabel"
+      aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <form action="{% url 'consultation' %}" method="post">
+            {% csrf_token %}
+            <div class="modal-header">
+              <h5 class="modal-title" id="appointmentModalLabel">
+                <i class="fas fa-calendar-plus me-2"></i> Book an Appointment
+              </h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+              <div class="consultation-hours mb-3">
+                <i class="fas fa-clock"></i> Consultation hours: 6:00pm - 9:00pm WAT
+              </div>
+
+              <!-- Hidden fields to pass practitioner info -->
+              <input type="hidden" id="professionalId" name="professional_id">
+              <input type="hidden" id="professionalName" name="professional_name">
+
+              <div class="mb-3">
+                <label for="patientName" class="form-label">Full Name</label>
+                <input type="text" class="form-control" id="patientName" name="patient_name"
+                  placeholder="e.g., John Doe" required>
+              </div>
+
+              <div class="mb-3">
+                <label for="patientEmail" class="form-label">Email Address</label>
+                <input type="email" class="form-control" id="patientEmail" name="patient_email"
+                  placeholder="e.g., john.doe@example.com" required>
+              </div>
+
+              <div class="mb-3">
+                <label for="patientPhone" class="form-label">Phone Number</label>
+                <input type="tel" class="form-control" id="patientPhone" name="patient_phone"
+                  placeholder="e.g., +234 567 890 1234" required>
+              </div>
+
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label for="appointmentDate" class="form-label">Preferred Date</label>
+                  <input type="date" class="form-control" id="appointmentDate" name="date" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label for="appointmentTime" class="form-label">Preferred Time</label>
+                  <select class="form-select" id="appointmentTime" name="appointment_time" required>
+                    <option value="" disabled selected>Select time</option>
+                    {% for slot in time_slots %}
+                    <option value="{{ slot.value }}">{{ slot.display }}</option>
+                    {% endfor %}
+                  </select>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label for="consultationType" class="form-label">Consultation Type</label>
+                <select class="form-select" id="consultationType" name="consultation_type" required>
+                  <option value="" disabled selected>Select consultation type</option>
+                  <option value="general">General Consultation</option>
+                  <option value="nutrition">Nutrition & Diet</option>
+                  <option value="followup">Follow-up Visit</option>
+                  <option value="emergency">Emergency Consultation</option>
+                </select>
+              </div>
+
+              <div class="mb-4">
+                <label for="appointmentReason" class="form-label">Reason for Consultation</label>
+                <textarea class="form-control" id="appointmentReason" name="appointment_reason" rows="3"
+                  placeholder="Briefly describe your reason for the appointment..."></textarea>
+              </div>
+            </div>
+
+            <div class="modal-footer px-0 pb-0">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+              <button type="submit" class="btn btn-success">
+                <i class="fas fa-paper-plane me-2"></i> Book Appointment
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer-nav py-3 bg-light mt-5">
+      <div class="container">
+        <div class="nav-links-container d-flex gap-3">
+          <a href="/service1" class="nav-link-custom">
+            <i class="fas fa-user-friends me-2"></i> Visit Adults Section
+          </a>
+          <a href="/service2" class="nav-link-custom">
+            <i class="fas fa-child me-2"></i> Visit Children Section
+          </a>
+          <a href="/" class="nav-link-custom">
+            <i class="fas fa-arrow-left me-2"></i> Back to Home
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- JS: Set professional info & min date -->
+
+
+    <script src="{% static 'bootstrap-5.3.3-dist/bootstrap-5.3.3-dist/js/bootstrap.bundle.js' %}"></script>
+    <script src="{% static 'fontawesome-free-7.1.0-web/js/all.min.js' %}"></script>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        const today = new Date().toISOString().split('T')[0];
+        const dateInput = document.getElementById('appointmentDate');
+        if (dateInput) dateInput.min = today;
+
+        // Populate hidden fields when a practitioner card button is clicked
+        document.querySelectorAll('.btn-book').forEach(button => {
+          button.addEventListener('click', function () {
+            const pid = this.dataset.professionalId;
+            const pname = this.dataset.professionalName;
+            const idInput = document.getElementById('professionalId');
+            const nameInput = document.getElementById('professionalName');
+            if (idInput) idInput.value = pid || '';
+            if (nameInput) nameInput.value = pname || '';
+          });
+        });
+
+        // Single success alert after redirect
+        if (window.location.search.indexOf('booked=1') !== -1) {
+          alert('Appointment booked successfully! We will contact you shortly to confirm your appointment.');
+        }
+      });
+    </script>
+</body>
+
+</html>
